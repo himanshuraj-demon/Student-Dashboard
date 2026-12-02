@@ -1,19 +1,26 @@
-import { useState, useMemo, useCallback } from "react";
+"use client";
+
+import { useState, useMemo, useCallback, useEffect } from "react";
 import { branches, instituteRequirements } from "../../../constants/courses";
 import { useAuth } from "../../hooks/useAuth";
 import { Semsterdetails } from "../../../constants/semesterplan";
-import { MINORS, MINOR_COURSES, type Minor, type MinorCourse } from "../../../constants/minors";
+import {
+  MINORS,
+  MINOR_COURSES,
+  type Minor,
+  type MinorCourse,
+} from "../../../constants/minors";
 
 import RemainingCourses from "./RemainingCourses";
 import SemesterPanel, { type SemesterData } from "./SemesterPanel";
+import { Search } from "lucide-react";
+
 type BranchKey = keyof typeof branches;
 
 function semNameToNum(name: string): number {
   const m = name.match(/\d+/);
   return m ? parseInt(m[0], 10) : 0;
 }
-
-// ─── Main Component ───────────────────────────────────────────────────────────
 
 export default function SemesterWise() {
   const { user, yourCourses, setYourCourses } = useAuth();
@@ -23,8 +30,12 @@ export default function SemesterWise() {
   const [selected, setSelected] = useState<string>(semesterItems[0]);
   const [search, setSearch] = useState<string>("");
   const [, setSemesterRecords] = useState<Record<number, SemesterData>>({});
+  const [selectedMinor, setSelectedMinor] = useState<string | null>(null);
 
-  /** Called by SemesterPanel after a successful save */
+  useEffect(() => {
+    setSelectedMinor(localStorage.getItem("selectedMinor"));
+  }, []);
+
   const handleSemesterSaved = useCallback(
     (semNum: number, data: SemesterData) => {
       setSemesterRecords((prev) => ({ ...prev, [semNum]: data }));
@@ -36,14 +47,11 @@ export default function SemesterWise() {
     (newCodes: string[]) => {
       setYourCourses((prev) => {
         if (!prev) return newCodes;
-        const merged = Array.from(new Set([...prev, ...newCodes]));
-        return merged;
+        return Array.from(new Set([...prev, ...newCodes]));
       });
     },
     [setYourCourses],
   );
-
-  // ── Derived lists ──────────────────────────────────────────────────────────
 
   const filteredSemesters = useMemo(
     () =>
@@ -56,105 +64,95 @@ export default function SemesterWise() {
   const remainingCoreCourses = useMemo(() => {
     if (!yourCourses || !selectedBranch) return [];
     const completedSet = new Set(yourCourses);
-    return branches[selectedBranch as BranchKey].disciplineCoreCourses.filter(
+    const branch =
+      branches[selectedBranch as BranchKey] || Object.values(branches)[0];
+    return branch.disciplineCoreCourses.filter(
       (course) => !completedSet.has(course.code),
     );
   }, [yourCourses, selectedBranch]);
 
   const remainingMandatoryCourses = useMemo(() => {
     if (!yourCourses) return [];
-
     const completedSet = new Set(yourCourses);
-
     const mandatoryCourses = [
       ...instituteRequirements.hssBasket.mandatoryCourses,
       ...instituteRequirements.mathBasket.mandatoryCourses,
     ];
-
     return mandatoryCourses.filter((course) => !completedSet.has(course.code));
   }, [yourCourses]);
 
-  const selectedMinor = localStorage.getItem("selectedMinor");
-  
   const activeMinorName = useMemo(() => {
     if (!selectedMinor) return null;
-    return MINORS.find((m: Minor) => m.code === selectedMinor)?.name || selectedMinor;
+    return (
+      MINORS.find((m: Minor) => m.code === selectedMinor)?.name || selectedMinor
+    );
   }, [selectedMinor]);
 
   const remainingMinorCourses = useMemo(() => {
     if (!selectedMinor || !yourCourses) return [];
     const completedSet = new Set(yourCourses);
-    return MINOR_COURSES
-      .filter((c: MinorCourse) => c.minorCode === selectedMinor && !completedSet.has(c.courseCode))
-      .map((c: MinorCourse) => ({
-        code: c.courseCode,
-        title: c.courseName,
-        credits: c.credits,
-        note: c.note || undefined
-      }));
+    return MINOR_COURSES.filter(
+      (c: MinorCourse) =>
+        c.minorCode === selectedMinor && !completedSet.has(c.courseCode),
+    ).map((c: MinorCourse) => ({
+      code: c.courseCode,
+      title: c.courseName,
+      credits: c.credits,
+      note: c.note || undefined,
+    }));
   }, [selectedMinor, yourCourses]);
 
-  // ── Which panel to show ────────────────────────────────────────────────────
   const isRemaining =
     selected === "Remaining Courses" || selected === semesterItems[0];
-
   const activeSemNum = isRemaining ? null : semNameToNum(selected);
 
-  // ── Render ─────────────────────────────────────────────────────────────────
   return (
-    <div className="flex flex-col md:flex-row gap-4 p-1 md:p-4 min-h-screen bg-[rgba(59,130,246,0.06)] font-sans overflow-x-hidden overflow-y-scroll h-fit md:h-dvh">
-      {/* ── Sidebar ── */}
-      <aside className="w-full md:w-64 shrink-0 flex flex-col gap-3">
-        {/* Search */}
+    <div className="flex flex-col md:flex-row gap-5 p-4 sm:p-6 min-h-[calc(100dvh-4rem)] bg-[var(--bg-canvas)]">
+      <aside className="w-full md:w-68 shrink-0 flex flex-col gap-3">
         <div className="relative">
-          <svg
-            className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor">
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"
-            />
-          </svg>
+          <Search
+            size={15}
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]"
+          />
           <input
-            className="w-full pl-9 pr-3 py-2 text-sm rounded-xl border text-black border-gray-200 bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-300 placeholder:text-gray-400"
+            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] pl-9 pr-3 py-2 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--gold-border)] focus:outline-none"
             placeholder="Search semesters…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
 
-        {/* Semester list */}
-        <ul className="flex flex-col gap-1 h-60 md:h-auto overflow-y-scroll md:overflow-hidden">
+        <ul className="flex flex-col gap-1.5 max-h-60 md:max-h-none overflow-y-auto md:overflow-visible">
           {filteredSemesters.map((name) => {
             const isActive = selected === name;
             return (
               <li key={name}>
                 <button
+                  type="button"
                   onClick={() => setSelected(name)}
-                  className={`w-full text-left px-3 py-2.5 rounded-xl text-sm transition-all flex items-center justify-between gap-2 ${
+                  className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all flex items-center justify-between gap-2 border cursor-pointer ${
                     isActive
-                      ? "bg-blue-600 text-white shadow-md"
-                      : "branchpanelsearch bg-[#ffffff11] hover:bg-blue-300 border border-gray-300"
-                  }`}>
-                  <span className="truncate font-medium">{name}</span>
+                      ? "bg-[var(--bg-elevated)] border-[var(--gold-border)] text-[var(--text-primary)]"
+                      : "bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  <span className="truncate">{name}</span>
+                  {isActive && (
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--gold-solid)] shrink-0" />
+                  )}
                 </button>
               </li>
             );
           })}
 
           {filteredSemesters.length === 0 && (
-            <p className="text-sm text-gray-400 text-center py-4">
+            <p className="text-xs text-[var(--text-muted)] text-center py-4">
               No semesters found
             </p>
           )}
         </ul>
       </aside>
 
-      {/* ── Main panel ── */}
       {isRemaining ? (
         <RemainingCourses
           remainingMandatoryCourses={remainingMandatoryCourses}

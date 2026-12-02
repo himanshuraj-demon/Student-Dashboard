@@ -1,5 +1,8 @@
+"use client";
+
 import type { Branch, Course, CourseBasket } from "../../../constants/types";
 import { CourseRow } from "../../../constants/functions";
+import { Search, ChevronDown, X } from "lucide-react";
 
 interface BranchPanelProps {
   branch: Branch;
@@ -23,18 +26,20 @@ export default function BranchPanel({
   openElectives,
 }: BranchPanelProps) {
   return (
-    <main className="flex-1 min-w-0 flex flex-col gap-4 branchpanel">
+    <main className="flex-1 min-w-0 flex flex-col gap-4">
       {/* Header */}
-      <div className="bg-[#ffffff11] rounded-2xl border  border-gray-100 shadow-sm p-5 branchpanelsearch">
-        <div className="flex flex-wrap items-start justify-between gap-3">
+      <div className="surface-card p-5 sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="text-xl font-bold ">
-              IIT Gandhinagar {branch.branchName} Courses & Curriculum
+            <span className="inline-flex items-center rounded-full border border-[var(--gold-border)] bg-[var(--gold-soft)] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--gold-solid)]">
+              {branch.branchCode}
+            </span>
+            <h1 className="mt-2 text-xl font-bold text-[var(--text-primary)]">
+              {branch.branchName} Curriculum
             </h1>
-
-            <p className="text-sm  mt-0.5">
-              Branch Code:
-              <span className="font-semibold ml-1">{branch.branchCode}</span>
+            <p className="mt-1 text-xs sm:text-sm text-[var(--text-secondary)]">
+              Mandatory core courses, elective baskets, and credit distribution
+              guidelines.
             </p>
           </div>
 
@@ -46,82 +51,86 @@ export default function BranchPanel({
             ].map(({ label, value }) => (
               <div
                 key={label}
-                className="text-center bg-gray-50 rounded-xl px-4 py-2 border border-gray-100">
-                <div className="text-lg font-bold text-gray-900">{value}</div>
-
-                <div className="text-xs text-black">{label} cr</div>
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-2 text-center"
+              >
+                <div className="font-mono text-lg font-bold text-[var(--text-primary)]">
+                  {value}
+                </div>
+                <div className="text-[11px] text-[var(--text-muted)]">
+                  {label} cr
+                </div>
               </div>
             ))}
           </div>
-          <p className="text-sm md:flex hidden font-semibold">
-            View mandatory core courses, elective options, credit requirements,
-            and degree completion guidelines for the IIT Gandhinagar{" "}
-            {branch.branchName} program.
-          </p>
         </div>
 
-        <div className="mt-4 flex flex-col gap-1.5 text-xs ">
-          <div className="flex gap-1.5 items-start">
-            <span className="font-semibold  uppercase tracking-wide w-16">
+        <div className="mt-5 grid grid-cols-1 gap-2 border-t border-[var(--border-subtle)] pt-4 text-xs sm:grid-cols-2">
+          <div className="flex gap-2">
+            <span className="font-semibold uppercase tracking-wide text-[var(--gold-solid)] shrink-0 w-16">
               Science
             </span>
-
-            <span>{branch.mandatoryScienceBasketRequirements}</span>
+            <span className="text-[var(--text-secondary)]">
+              {branch.mandatoryScienceBasketRequirements}
+            </span>
           </div>
-
-          <div className="flex gap-1.5 items-start">
-            <span className="font-semibold  uppercase tracking-wide w-16">
+          <div className="flex gap-2">
+            <span className="font-semibold uppercase tracking-wide text-[var(--gold-solid)] shrink-0 w-16">
               Math
             </span>
-
-            <span>{branch.mandatoryMathBasketRequirements}</span>
+            <span className="text-[var(--text-secondary)]">
+              {branch.mandatoryMathBasketRequirements}
+            </span>
           </div>
-
-          <div className="flex gap-1.5 items-start">
-            <span className="font-semibold  uppercase tracking-wide w-16">
+          <div className="flex gap-2">
+            <span className="font-semibold uppercase tracking-wide text-[var(--gold-solid)] shrink-0 w-16">
               Open El.
             </span>
-
-            <span>{openElectives}</span>
+            <span className="text-[var(--text-secondary)]">
+              {openElectives}
+            </span>
           </div>
-
-          <div className="flex gap-1.5 items-start">
-            <span className="font-semibold  uppercase tracking-wide w-16">
+          <div className="flex gap-2">
+            <span className="font-semibold uppercase tracking-wide text-[var(--gold-solid)] shrink-0 w-16">
               Project
             </span>
-
-            <span>{branch.projectRequirements}</span>
+            <span className="text-[var(--text-secondary)]">
+              {branch.projectRequirements}
+            </span>
           </div>
         </div>
       </div>
 
-      {/* Search */}
-      <div className="relative branchpanelsearch">
+      {/* Filter Input */}
+      <div className="relative">
+        <Search
+          size={15}
+          className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]"
+        />
         <input
-          className="w-full pl-9 pr-3 py-2.5 text-sm font-semibold rounded-xl border  border-gray-200 bg-[#ffffff11] shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-300"
-          placeholder="Filter courses by name or code..."
+          className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] pl-9 pr-9 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--gold-border)] focus:outline-none"
+          placeholder="Filter courses by name or code…"
           value={courseQuery}
           onChange={(e) => setCourseQuery(e.target.value)}
         />
-
         {courseQuery && (
           <button
+            type="button"
             onClick={() => setCourseQuery("")}
-            className="absolute right-3 top-1/2 -translate-y-1/2">
-            ✕
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+          >
+            <X size={15} />
           </button>
         )}
       </div>
 
-      {/* Core Courses */}
-      <section className="bg-[#ffffff11] rounded-2xl border border-gray-100 shadow-sm ">
-        <div className="flex items-center justify-between px-5 py-3 border-b border-gray-50">
-          <h2 className="font-semibold  branchpanelsearch flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-blue-500 inline-block" />
+      {/* Mandatory Core Courses */}
+      <section className="surface-card overflow-hidden">
+        <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-5 py-3.5">
+          <h2 className="flex items-center gap-2 text-sm font-bold text-[var(--text-primary)]">
+            <span className="h-2 w-2 rounded-full bg-[var(--gold-solid)]" />
             Mandatory Core Courses
           </h2>
-
-          <span className="text-xs bg-blue-100 text-blue-700 font-bold px-2 py-0.5 rounded-full">
+          <span className="rounded-full border border-[var(--gold-border)] bg-[var(--gold-soft)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--gold-solid)]">
             {filteredCore.length} courses
           </span>
         </div>
@@ -137,7 +146,7 @@ export default function BranchPanel({
               />
             ))
           ) : (
-            <p className="text-sm text-gray-400 text-center py-3">
+            <p className="py-4 text-center text-xs text-[var(--text-muted)]">
               No matching courses
             </p>
           )}
@@ -147,43 +156,33 @@ export default function BranchPanel({
       {/* Elective Baskets */}
       {filteredBaskets.map((basket) => {
         const isOpen = expandedBaskets[basket.basketName] !== false;
-
         return (
           <section
             key={basket.basketName}
-            className="bg-[#ffffff11] rounded-2xl border border-gray-100 shadow-sm">
+            className="surface-card overflow-hidden"
+          >
             <button
+              type="button"
               onClick={() => toggleBasket(basket.basketName)}
-              className="w-full flex items-center justify-between px-5 py-3 border-b border-gray-50">
-              <h2 className="font-semibold branchpanelsearch flex items-center gap-2 text-left">
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block" />
-
-                {basket.basketName}
-
-                <span className="text-xs font-normal text-gray-400">
+              className="flex w-full items-center justify-between border-b border-[var(--border-subtle)] px-5 py-3.5 text-left cursor-pointer hover:bg-[var(--bg-elevated)]/40 transition-colors"
+            >
+              <h2 className="flex items-center gap-2 text-sm font-bold text-[var(--text-primary)]">
+                <span className="h-2 w-2 rounded-full bg-amber-500" />
+                <span>{basket.basketName}</span>
+                <span className="font-mono text-[11px] font-normal text-[var(--text-muted)]">
                   · min {basket.minimumCredits} cr
                 </span>
               </h2>
-
               <div className="flex items-center gap-2">
-                <span className="text-xs bg-amber-100 text-amber-700 font-bold px-2 py-0.5 rounded-full">
+                <span className="rounded-full bg-[var(--bg-elevated)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--text-secondary)]">
                   {basket.courses.length} courses
                 </span>
-
-                <svg
-                  className={`w-4 h-4 text-gray-400 transition-transform ${
+                <ChevronDown
+                  size={16}
+                  className={`text-[var(--text-muted)] transition-transform ${
                     isOpen ? "rotate-180" : ""
                   }`}
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M19 9l-7 7-7-7"
-                  />
-                </svg>
+                />
               </div>
             </button>
 
@@ -204,7 +203,7 @@ export default function BranchPanel({
       })}
 
       {filteredBaskets.length === 0 && courseQuery && (
-        <p className="text-sm text-gray-400 text-center py-6">
+        <p className="py-6 text-center text-xs text-[var(--text-muted)]">
           No elective courses match your search
         </p>
       )}

@@ -1,3 +1,5 @@
+"use client";
+
 import type { Course } from "../../../constants/types";
 import { CourseRow } from "../../../constants/functions";
 
@@ -15,112 +17,107 @@ export default function RemainingCourses({
   minorName,
 }: AllCoursesPanelProps) {
   return (
-    <main className="flex-1 min-w-0 overflow-hidden flex flex-col gap-4">
-      <div className="sticky top-0 z-20 bg-[#ffffff11] branchpanelsearch rounded-2xl border border-gray-100 shadow-sm p-4 sm:p-5 backdrop-blur-sm">
-        <div className="flex items-center justify-between gap-3">
-          <div className="min-w-0">
-            <h1 className="text-xl font-bold">Remaining Degree Requirements</h1>
-            <p className="text-sm mt-0.5">
-              Track your remaining IIT Gandhinagar degree requirements,
-              including unfinished core courses, elective requirements, credit
-              deficits, and academic milestones needed to complete your program
-              successfully.
-            </p>
+    <main className="flex-1 min-w-0 flex flex-col gap-4">
+      <div className="surface-card p-5 sm:p-6">
+        <h1 className="text-xl font-bold text-[var(--text-primary)]">
+          Remaining Degree Requirements
+        </h1>
+        <p className="mt-1 text-xs sm:text-sm text-[var(--text-secondary)]">
+          Track unfinished core courses, mandatory institute requirements, and
+          active minor milestones needed to graduate.
+        </p>
+      </div>
+
+      {/* Remaining Core */}
+      <section className="surface-card overflow-hidden">
+        <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-5 py-3.5">
+          <h2 className="font-bold flex items-center gap-2 min-w-0 text-sm text-[var(--text-primary)]">
+            <span className="w-2 h-2 rounded-full bg-rose-500 shrink-0" />
+            <span className="truncate">Remaining Branch Core Courses</span>
+          </h2>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <span className="rounded-full border border-[var(--gold-border)] bg-[var(--gold-soft)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--gold-solid)]">
+              {yourCourses.length} courses
+            </span>
+            <span className="rounded-full bg-[var(--bg-elevated)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--text-primary)]">
+              {yourCourses.reduce((sum, c) => sum + c.credits, 0)} cr
+            </span>
           </div>
         </div>
-      </div>
-      <section className="branchpanelsearch bg-[#ffffff11] rounded-2xl border h-fit border-gray-100 shadow-sm overflow-x-hidden min-w-0 flex flex-col">
-        <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-b border-gray-50 shrink-0">
-          <h2 className="font-semibold flex items-center gap-2 min-w-0">
-            <span className="w-2.5 h-2.5 rounded-full bg-red-500 inline-block shrink-0" />
-            <span className="truncate">Your Remaining Courses</span>
-          </h2>
-          {yourCourses !== null && (
-            <div className="flex items-center gap-1.5 shrink-0 ml-2">
-              <span className="text-xs bg-violet-100 text-violet-700 font-bold px-2 py-0.5 rounded-full">
-                {yourCourses.length} courses
-              </span>
-              <span className="text-xs bg-gray-100 font-bold px-2 py-0.5 rounded-full text-black">
-                {yourCourses.reduce((sum, c) => sum + c.credits, 0)} cr
-              </span>
-            </div>
-          )}
-        </div>
-
         <div className="p-3">
-          <ul className="flex flex-col gap-1.5 h-auto">
-            {yourCourses.map((c) => (
-              <CourseRow key={c.code! + Math.random} course={c} type="your" />
+          <ul className="flex flex-col gap-1.5">
+            {yourCourses.map((c, idx) => (
+              <CourseRow key={`${c.code}-${idx}`} course={c} type="your" />
             ))}
           </ul>
         </div>
+      </section>
 
-        <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-b border-gray-50 shrink-0">
-          <h2 className="font-semibold flex items-center gap-2 min-w-0">
-            <span className="w-2.5 h-2.5 rounded-full bg-red-500 inline-block shrink-0" />
+      {/* Remaining Mandatory */}
+      <section className="surface-card overflow-hidden">
+        <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-5 py-3.5">
+          <h2 className="font-bold flex items-center gap-2 min-w-0 text-sm text-[var(--text-primary)]">
+            <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
             <span className="truncate">
-              Your Remaining Institute Mandatory Courses
+              Remaining Institute Mandatory Courses
             </span>
           </h2>
-          {remainingMandatoryCourses !== null && (
-            <div className="flex items-center gap-1.5 shrink-0 ml-2">
-              <span className="text-xs bg-violet-100 text-violet-700 font-bold px-2 py-0.5 rounded-full">
-                {remainingMandatoryCourses.length} courses
+          <div className="flex items-center gap-1.5 shrink-0">
+            <span className="rounded-full border border-[var(--gold-border)] bg-[var(--gold-soft)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--gold-solid)]">
+              {remainingMandatoryCourses.length} courses
+            </span>
+            <span className="rounded-full bg-[var(--bg-elevated)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--text-primary)]">
+              {remainingMandatoryCourses.reduce((sum, c) => sum + c.credits, 0)}{" "}
+              cr
+            </span>
+          </div>
+        </div>
+        <div className="p-3">
+          <ul className="flex flex-col gap-1.5">
+            {remainingMandatoryCourses.map((c, idx) => (
+              <CourseRow key={`${c.code}-${idx}`} course={c} type="your" />
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Remaining Minor */}
+      {minorName && remainingMinorCourses && (
+        <section className="surface-card overflow-hidden">
+          <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-5 py-3.5">
+            <h2 className="font-bold flex items-center gap-2 min-w-0 text-sm text-[var(--text-primary)]">
+              <span className="w-2 h-2 rounded-full bg-[var(--gold-solid)] shrink-0" />
+              <span className="truncate">
+                Remaining Minor Courses ({minorName})
               </span>
-              <span className="text-xs bg-gray-100 font-bold px-2 py-0.5 rounded-full text-black">
-                {remainingMandatoryCourses.reduce(
-                  (sum, c) => sum + c.credits,
-                  0,
-                )}{" "}
+            </h2>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <span className="rounded-full border border-[var(--gold-border)] bg-[var(--gold-soft)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--gold-solid)]">
+                {remainingMinorCourses.length} courses
+              </span>
+              <span className="rounded-full bg-[var(--bg-elevated)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--text-primary)]">
+                {remainingMinorCourses.reduce((sum, c) => sum + c.credits, 0)}{" "}
                 cr
               </span>
             </div>
-          )}
-        </div>
+          </div>
 
-        <div className="p-3">
-          <ul className="flex flex-col gap-1.5 h-auto">
-            {remainingMandatoryCourses.map((c) => (
-              <CourseRow key={c.code! + Math.random()} course={c} type="your" />
-            ))}
-          </ul>
-        </div>
-
-        {minorName && remainingMinorCourses && (
-          <>
-            <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-b border-t border-gray-50/10 shrink-0">
-              <h2 className="font-semibold flex items-center gap-2 min-w-0">
-                <span className="w-2.5 h-2.5 rounded-full bg-blue-500 inline-block shrink-0" />
-                <span className="truncate">Your Remaining Minor Courses ({minorName})</span>
-              </h2>
-              <div className="flex items-center gap-1.5 shrink-0 ml-2">
-                <span className="text-xs bg-blue-100 text-blue-700 font-bold px-2 py-0.5 rounded-full">
-                  {remainingMinorCourses.length} courses
-                </span>
-                <span className="text-xs bg-gray-100 font-bold px-2 py-0.5 rounded-full text-black">
-                  {remainingMinorCourses.reduce((sum, c) => sum + c.credits, 0)} cr
-                </span>
-              </div>
-            </div>
-
-            <div className="p-3">
-              {remainingMinorCourses.length > 0 ? (
-                <ul className="flex flex-col gap-1.5 h-auto">
-                  {remainingMinorCourses.map((c) => (
-                    <CourseRow key={c.code! + Math.random()} course={c} type="your" />
-                  ))}
-                </ul>
-              ) : (
-                <div className="text-center py-6">
-                  <p className="text-sm text-green-500 font-semibold">
-                    Congratulations! You have completed all courses for this minor discipline.
-                  </p>
-                </div>
-              )}
-            </div>
-          </>
-        )}
-      </section>
+          <div className="p-3">
+            {remainingMinorCourses.length > 0 ? (
+              <ul className="flex flex-col gap-1.5">
+                {remainingMinorCourses.map((c, idx) => (
+                  <CourseRow key={`${c.code}-${idx}`} course={c} type="your" />
+                ))}
+              </ul>
+            ) : (
+              <p className="py-6 text-center text-xs font-semibold text-emerald-500">
+                Congratulations! You have completed all courses for this minor
+                discipline.
+              </p>
+            )}
+          </div>
+        </section>
+      )}
     </main>
   );
 }

@@ -26,19 +26,23 @@ export default function ConfirmDialog({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
-      <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
-        <h3 className="font-serif text-lg font-semibold text-stone-800">{title}</h3>
-        <p className="mt-2 text-sm text-stone-600">{description}</p>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs px-4">
+      <div className="surface-card w-full max-w-sm p-6">
+        <h3 className="font-serif text-lg font-bold text-[var(--text-primary)]">
+          {title}
+        </h3>
+        <p className="mt-2 text-xs sm:text-sm text-[var(--text-secondary)]">
+          {description}
+        </p>
 
-        {error && <p className="mt-3 text-sm text-rose-600">{error}</p>}
+        {error && <p className="mt-3 text-xs text-rose-500">{error}</p>}
 
         <div className="mt-5 flex justify-end gap-2">
           <button
             type="button"
             onClick={onCancel}
             disabled={isConfirming}
-            className="rounded-lg px-4 py-2 text-sm font-medium text-stone-500 hover:bg-stone-100 disabled:opacity-50"
+            className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] disabled:opacity-50 cursor-pointer"
           >
             {cancelLabel}
           </button>
@@ -46,7 +50,7 @@ export default function ConfirmDialog({
             type="button"
             onClick={onConfirm}
             disabled={isConfirming}
-            className="rounded-lg bg-rose-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-rose-700 disabled:opacity-50"
+            className="rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-700 disabled:opacity-50 cursor-pointer"
           >
             {isConfirming ? "Deleting…" : confirmLabel}
           </button>

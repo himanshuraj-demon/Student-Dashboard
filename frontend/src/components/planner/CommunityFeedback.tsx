@@ -1,4 +1,5 @@
 "use client";
+
 import { useMemo, useState } from "react";
 import {
   Plus,
@@ -30,12 +31,13 @@ interface CommunityFeedbackProps {
   currentUser: User;
 }
 
-const GROUPS: { value: GroupFilter; label: string; icon: typeof Calendar }[] = [
-  { value: "all", label: "All Advice", icon: LayoutGrid },
-  { value: "semester", label: "Semester Advice", icon: Calendar },
-  { value: "course", label: "Course Advice", icon: BookOpen },
-  { value: "general", label: "General Advice", icon: MessageSquare },
-];
+const GROUPS: { value: GroupFilter; label: string; icon: typeof Calendar }[] =
+  [
+    { value: "all", label: "All Advice", icon: LayoutGrid },
+    { value: "semester", label: "Semester Advice", icon: Calendar },
+    { value: "course", label: "Course Advice", icon: BookOpen },
+    { value: "general", label: "General Advice", icon: MessageSquare },
+  ];
 
 const SORTS: { value: SortOption; label: string }[] = [
   { value: "newest", label: "Newest" },
@@ -93,14 +95,10 @@ export default function CommunityFeedback({
 
   const visibleFeedbacks = useMemo(() => {
     let list = feedbacks;
-
-    if (group !== "all") {
-      list = list.filter((f) => f.type === group);
-    }
+    if (group !== "all") list = list.filter((f) => f.type === group);
     if (activeTags.size > 0) {
       list = list.filter((f) => f.tags.some((t) => activeTags.has(t)));
     }
-
     const sorted = [...list];
     if (sort === "newest") {
       sorted.sort(
@@ -152,20 +150,6 @@ export default function CommunityFeedback({
     setEditingFeedback(null);
   }
 
-  function handleEditClick(item: Feedback) {
-    setEditingFeedback(item);
-  }
-
-  function handleDeleteClick(item: Feedback) {
-    setDeleteError(null);
-    setDeletingFeedback(item);
-  }
-
-  function handleCancelDelete() {
-    setDeletingFeedback(null);
-    setDeleteError(null);
-  }
-
   async function handleConfirmDelete() {
     if (!deletingFeedback) return;
     setIsDeleting(true);
@@ -184,78 +168,91 @@ export default function CommunityFeedback({
   }
 
   return (
-    <div className="flex h-fit w-dvw md:w-auto flex-col border border-gray-400 bg-[#ffffff11] rounded-2xl m-1">
-      <div className="flex items-center justify-between border-b border-gray-400 bg-blue-700 px-4 py-4 rounded-t-2xl">
+    <div className="surface-card overflow-hidden">
+      <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 px-5 py-4">
         <div>
-          <h2 className="font-serif text-xl font-semibold text-white">
-            Community Feedback
+          <h2 className="font-serif text-lg font-bold text-[var(--text-primary)]">
+            Community Feedback &amp; Senior Advice
           </h2>
+          <p className="text-xs text-[var(--text-muted)]">
+            Verified notes from advisers across semesters and courses
+          </p>
         </div>
         {isAdviser && (
           <button
+            type="button"
             onClick={() => setIsAddOpen(true)}
-            className="flex items-center gap-1.5  bg-blue-500 px-3 py-2 rounded-2xl text-sm font-medium text-white shadow-sm transition hover:bg-amber-400">
+            className="gold-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer"
+          >
             <Plus className="h-4 w-4" />
             Add Advice
           </button>
         )}
       </div>
 
-      <div className="flex gap-1 overflow-x-auto overflow-hidden border-b border-stone-400  px-4 pt-3">
+      <div className="flex gap-1 overflow-x-auto border-b border-[var(--border-subtle)] px-4 pt-3">
         {GROUPS.map((g) => {
           const Icon = g.icon;
           const isActive = group === g.value;
           return (
             <button
               key={g.value}
+              type="button"
               onClick={() => setGroup(g.value)}
-              className={`-mb-px flex shrink-0 items-center gap-1.5 rounded-t-lg px-3 py-2 text-sm font-medium transition ${
+              className={`-mb-px flex shrink-0 items-center gap-1.5 rounded-t-xl px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
                 isActive
-                  ? "z-10 bg-white text-blue-700 shadow-sm"
-                  : " hover:text-stone-700 hover:bg-blue-300"
-              }`}>
+                  ? "border border-b-0 border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--gold-solid)]"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
               <Icon className="h-3.5 w-3.5" />
               {g.label}
             </button>
           );
         })}
       </div>
-      <div className="space-y-3 border-b border-stone-400 px-4 py-3">
+
+      <div className="space-y-3 border-b border-[var(--border-subtle)] px-5 py-3.5 bg-[var(--bg-elevated)]/30">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-medium uppercase tracking-wide ">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
             Sort
           </span>
-          <div className="flex gap-1 overflow-x-auto">
+          <div className="flex gap-1.5">
             {SORTS.map((s) => (
               <button
                 key={s.value}
+                type="button"
                 onClick={() => setSort(s.value)}
-                className={`rounded-full px-3 py-1 text-xs font-medium transition ${
+                className={`rounded-full px-3 py-1 text-xs font-medium transition cursor-pointer ${
                   sort === s.value
-                    ? "bg-blue-600 text-white"
-                    : "bg-stone-100 text-black  hover:bg-blue-200"
-                }`}>
+                    ? "gold-btn"
+                    : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--gold-border)]"
+                }`}
+              >
                 {s.label}
               </button>
             ))}
           </div>
         </div>
+
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-medium uppercase tracking-wide ">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
             Tags
           </span>
-          <div className="flex gap-1 overflow-x-auto">
+          <div className="flex flex-wrap gap-1.5">
             {FEEDBACK_TAGS.map((tag) => {
               const isActive = activeTags.has(tag);
               return (
                 <button
                   key={tag}
+                  type="button"
                   onClick={() => toggleTag(tag)}
-                  className={`rounded-full border px-2.5 py-1 font-mono text-xs transition ${
+                  className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] transition cursor-pointer ${
                     isActive
-                      ? "border-blue-600 bg-blue-50 text-blue-700"
-                      : "border-stone-400  hover:border-blue-300"
-                  }`}>
+                      ? "border-[var(--gold-border)] bg-[var(--gold-soft)] text-[var(--gold-solid)]"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:border-[var(--border-strong)]"
+                  }`}
+                >
                   #{tag}
                 </button>
               );
@@ -264,99 +261,119 @@ export default function CommunityFeedback({
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto  px-4 py-4">
+      <div className="p-4 sm:p-5 space-y-3">
         {visibleFeedbacks.length === 0 && (
-          <p className="py-10 text-center text-sm ">
+          <p className="py-10 text-center text-xs text-[var(--text-muted)]">
             No advice matches these filters yet.
           </p>
         )}
-        <div className="space-y-3">
-          {visibleFeedbacks.map((item) => {
-            const isAuthor = String(item.user._id) === String(currentUser._id);
-            const canEdit = isAuthor;
-            const canDelete = isAuthor || isAdmin;
 
-            return (
-              <article
-                key={item._id}
-                className="rounded-xl border border-stone-200 bg-[#ffffff11] p-4 shadow-sm">
-                <div className="mb-2 flex items-start justify-between gap-3">
-                  <div>
-                    <h3 className="font-serif text-base font-semibold ">
-                      {item.title}
-                    </h3>
-                    <div className="mt-1 flex items-center gap-2 text-xs">
-                      <GraduationCap className="h-3.5 w-3.5 text-blue-500" />
-                      <span>{item.user.name}</span>
-                      <span>·</span>
-                      <span className="bg-amber-300 rounded-2xl px-2 border border-white text-black">
-                        {item.user.details?.branch}
-                      </span>
-                      <span>{formatRelativeTime(item.createdAt)}</span>
-                    </div>
-                  </div>
-                  <span className="shrink-0 rounded border border-amber-200 bg-amber-50 px-2 py-1 font-mono text-xs uppercase tracking-wide text-amber-700">
-                    {catalogStamp(item)}
-                  </span>
-                </div>
+        {visibleFeedbacks.map((item) => {
+          const isAuthor = String(item.user._id) === String(currentUser._id);
+          const canEdit = isAuthor;
+          const canDelete = isAuthor || isAdmin;
 
-                <p className="mb-3 text-sm leading-relaxed">{item.content}</p>
-
-                <div className="mb-3 flex flex-wrap gap-1.5">
-                  {item.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full bg-stone-100 text-black px-2 py-0.5 font-mono text-xs">
-                      #{tag}
+          return (
+            <article
+              key={item._id}
+              className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-4"
+            >
+              <div className="mb-2 flex items-start justify-between gap-3">
+                <div>
+                  <h3 className="font-serif text-base font-semibold text-[var(--text-primary)]">
+                    {item.title}
+                  </h3>
+                  <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[var(--text-secondary)]">
+                    <GraduationCap className="h-3.5 w-3.5 text-[var(--gold-solid)]" />
+                    <span className="font-medium text-[var(--text-primary)]">
+                      {item.user.name}
                     </span>
-                  ))}
+                    {item.user.details?.branch && (
+                      <span className="rounded-full border border-[var(--gold-border)] bg-[var(--gold-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--gold-solid)]">
+                        {item.user.details.branch}
+                      </span>
+                    )}
+                    <span className="text-[var(--text-muted)]">
+                      · {formatRelativeTime(item.createdAt)}
+                    </span>
+                  </div>
                 </div>
 
-                <div className="flex items-center gap-3 border-t border-stone-100 pt-3">
-                  <button
-                    onClick={() => handleVote(item._id, "like")}
-                    className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition ${
-                      item.myVote === "like"
-                        ? "bg-emerald-50 text-emerald-700"
-                        : "hover:bg-stone-100 hover:text-black"
-                    }`}>
-                    <ThumbsUp className="h-4 w-4" />
-                    {item.likes}
-                  </button>
-                  <button
-                    onClick={() => handleVote(item._id, "dislike")}
-                    className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition ${
-                      item.myVote === "dislike"
-                        ? "bg-rose-50 text-rose-700"
-                        : " hover:bg-stone-100 hover:text-black"
-                    }`}>
-                    <ThumbsDown className="h-4 w-4" />
-                    {item.dislikes}
-                  </button>
+                <span className="shrink-0 rounded-lg border border-[var(--gold-border)] bg-[var(--gold-soft)] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wide text-[var(--gold-solid)]">
+                  {catalogStamp(item)}
+                </span>
+              </div>
 
-                  {(canEdit || canDelete) && (
-                    <div className="ml-auto flex items-center gap-1">
-                      {canEdit && (
-                        <button
-                          onClick={() => handleEditClick(item)}
-                          className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium hover:bg-stone-100 hover:text-black">
-                          <Pencil className="h-4 w-4" />
-                        </button>
-                      )}
-                      {canDelete && (
-                        <button
-                          onClick={() => handleDeleteClick(item)}
-                          className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-rose-600 hover:bg-rose-50">
-                          <Trash2 className="h-4 w-4" />
-                        </button>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </article>
-            );
-          })}
-        </div>
+              <p className="mb-3 text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
+                {item.content}
+              </p>
+
+              <div className="mb-3 flex flex-wrap gap-1.5">
+                {item.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-muted)]"
+                  >
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-2 border-t border-[var(--border-subtle)] pt-3">
+                <button
+                  type="button"
+                  onClick={() => handleVote(item._id, "like")}
+                  className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition cursor-pointer ${
+                    item.myVote === "like"
+                      ? "bg-emerald-500/15 text-emerald-500"
+                      : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface)]"
+                  }`}
+                >
+                  <ThumbsUp className="h-3.5 w-3.5" />
+                  {item.likes}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleVote(item._id, "dislike")}
+                  className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition cursor-pointer ${
+                    item.myVote === "dislike"
+                      ? "bg-rose-500/15 text-rose-500"
+                      : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface)]"
+                  }`}
+                >
+                  <ThumbsDown className="h-3.5 w-3.5" />
+                  {item.dislikes}
+                </button>
+
+                {(canEdit || canDelete) && (
+                  <div className="ml-auto flex items-center gap-1">
+                    {canEdit && (
+                      <button
+                        type="button"
+                        onClick={() => setEditingFeedback(item)}
+                        className="rounded-lg p-1.5 text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] cursor-pointer"
+                      >
+                        <Pencil className="h-3.5 w-3.5" />
+                      </button>
+                    )}
+                    {canDelete && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setDeleteError(null);
+                          setDeletingFeedback(item);
+                        }}
+                        className="rounded-lg p-1.5 text-rose-500 hover:bg-rose-500/10 cursor-pointer"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
+            </article>
+          );
+        })}
       </div>
 
       <AddFeedbackModal
@@ -382,7 +399,10 @@ export default function CommunityFeedback({
         isConfirming={isDeleting}
         error={deleteError}
         onConfirm={handleConfirmDelete}
-        onCancel={handleCancelDelete}
+        onCancel={() => {
+          setDeletingFeedback(null);
+          setDeleteError(null);
+        }}
       />
     </div>
   );

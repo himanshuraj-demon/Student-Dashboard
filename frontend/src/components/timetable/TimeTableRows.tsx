@@ -1,4 +1,7 @@
-import { FaCheck } from "react-icons/fa6";
+"use client";
+
+import React from "react";
+import { Check } from "lucide-react";
 import { type CourseEntry } from "../../../constants/timetabletypes";
 
 type TimeTableProp = {
@@ -16,44 +19,52 @@ export const TimeTableRows: React.FC<TimeTableProp> = ({
     (c) => c["Course Code"] === course["Course Code"],
   );
 
-  const handleToggle = (course: CourseEntry) => {
+  const handleToggle = (courseItem: CourseEntry) => {
     setCources((prev) => {
       const exists = prev.some(
-        (c) => c["Course Code"] === course["Course Code"],
+        (c) => c["Course Code"] === courseItem["Course Code"],
       );
-
       if (exists) {
-        return prev.filter((c) => c["Course Code"] !== course["Course Code"]);
+        return prev.filter(
+          (c) => c["Course Code"] !== courseItem["Course Code"],
+        );
       }
-
-      return [...prev, course];
+      return [...prev, courseItem];
     });
   };
 
   return (
     <li
       onClick={() => handleToggle(course)}
-      className={`flex items-center justify-between  px-3 py-2 cursor-pointer rounded-lg m-2 transition-all hover:opacity-80 border border-black ${selected?"bg-green-100":"bg-violet-100"}  `}>
-      <div className="flex items-center gap-2.5 min-w-0 flex-1">
-        <button
-          className={`w-6 h-6 border-2 border-black rounded-sm cursor-pointer flex justify-center items-center ${selected ? "bg-blue-500" : ""}`}>
-          {selected ? <FaCheck size={20} /> : ""}
-        </button>
-        <span className="text-xs font-mono font-semibold text-gray-400 shrink-0">
+      className={`flex items-center justify-between gap-3 px-3.5 py-2.5 cursor-pointer rounded-xl border transition-all ${
+        selected
+          ? "border-[var(--gold-border)] bg-[var(--gold-soft)]"
+          : "border-[var(--border-subtle)] bg-[var(--bg-elevated)]/50 hover:border-[var(--border-strong)]"
+      }`}
+    >
+      <div className="flex items-center gap-3 min-w-0 flex-1">
+        <span
+          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
+            selected
+              ? "border-[var(--gold-solid)] bg-[var(--gold-solid)] text-[var(--gold-contrast)]"
+              : "border-[var(--border-strong)] bg-[var(--bg-surface)]"
+          }`}
+        >
+          {selected && <Check size={13} strokeWidth={3} />}
+        </span>
+        <span className="text-xs font-mono font-bold text-[var(--gold-solid)] shrink-0">
           {course["Course Code"]}
         </span>
-        <span className="text-sm font-medium text-black truncate min-w-0">
+        <span className="text-sm font-medium text-[var(--text-primary)] truncate min-w-0">
           {course["Course Name"]}
         </span>
-        
       </div>
-      <div>
-        {course.Credits !== undefined && (
-          <span className="text-[10px] font-bold text-slate-700 bg-black/5 px-2 py-0.5 rounded-md shrink-0 border border-black/10">
-            {course.Credits} Cr
-          </span>
-        )}
-      </div>
+
+      {course.Credits !== undefined && (
+        <span className="font-mono text-[11px] font-semibold text-[var(--text-muted)] bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-2 py-0.5 rounded-md shrink-0">
+          {course.Credits} cr
+        </span>
+      )}
     </li>
   );
 };

@@ -1,5 +1,12 @@
+"use client";
+
 import { useMemo } from "react";
-import { MINORS, MINOR_COURSES, type Minor, type MinorCourse } from "../../../constants/minors";
+import {
+  MINORS,
+  MINOR_COURSES,
+  type Minor,
+  type MinorCourse,
+} from "../../../constants/minors";
 import { FaCheckCircle, FaLock, FaUserPlus, FaUserMinus } from "react-icons/fa";
 
 interface MinorPanelProps {
@@ -29,52 +36,67 @@ export default function MinorPanel({
 
   const completedCourses = useMemo(() => {
     if (!yourCourses) return [];
-    return courses.filter((c: MinorCourse) => yourCourses.includes(c.courseCode));
+    return courses.filter((c: MinorCourse) =>
+      yourCourses.includes(c.courseCode),
+    );
   }, [courses, yourCourses]);
 
   const completedCredits = useMemo(() => {
-    return completedCourses.reduce((sum: number, c: MinorCourse) => sum + c.credits, 0);
+    return completedCourses.reduce(
+      (sum: number, c: MinorCourse) => sum + c.credits,
+      0,
+    );
   }, [completedCourses]);
 
   const progressPercent = useMemo(() => {
-    return Math.min(100, Math.round((completedCredits / minor.requiredCredits) * 100));
+    return Math.min(
+      100,
+      Math.round((completedCredits / minor.requiredCredits) * 100),
+    );
   }, [completedCredits, minor.requiredCredits]);
 
   return (
-    <main className="flex-1 min-w-0 overflow-hidden flex flex-col gap-4 h-fit pb-12">
-      {/* ── Minor Header ── */}
-      <div className="sticky top-0 z-20 bg-[#ffffff11] branchpanelsearch rounded-2xl border border-gray-100 shadow-sm p-4 sm:p-5 backdrop-blur-sm">
+    <main className="flex-1 min-w-0 flex flex-col gap-4 pb-8">
+      {/* Minor Header */}
+      <div className="surface-card p-5 sm:p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-bold px-2 py-0.5 bg-blue-600 text-white rounded-full">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="rounded-full border border-[var(--gold-border)] bg-[var(--gold-soft)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--gold-solid)]">
                 Minor Code: {minor.code}
               </span>
               {isActive && (
-                <span className="text-xs font-bold px-2 py-0.5 bg-green-500 text-white rounded-full flex items-center gap-1">
-                  Your Active Minor
+                <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-500">
+                  Active Minor
                 </span>
               )}
             </div>
-            <h1 className="text-2xl font-bold mt-1.5">{minor.name}</h1>
-            <p className="text-sm mt-1 text-gray-500">
-              Minors require completing {minor.requiredCredits} credits of courses from the discipline.
+            <h1 className="mt-2 text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
+              {minor.name}
+            </h1>
+            <p className="mt-1 text-xs sm:text-sm text-[var(--text-secondary)]">
+              Requires completing {minor.requiredCredits} credits of courses
+              from this discipline.
             </p>
           </div>
 
           <div className="shrink-0">
             {isActive ? (
               <button
+                type="button"
                 onClick={onRemoveMinor}
-                className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer shadow-md transition-all">
-                <FaUserMinus size={16} />
+                className="inline-flex items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-2 text-xs font-semibold text-rose-500 hover:bg-rose-500/15 transition-colors cursor-pointer"
+              >
+                <FaUserMinus size={14} />
                 Remove Minor
               </button>
             ) : (
               <button
+                type="button"
                 onClick={() => onSetMinor(minor.code)}
-                className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer shadow-md transition-all">
-                <FaUserPlus size={16} />
+                className="gold-btn inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold cursor-pointer"
+              >
+                <FaUserPlus size={14} />
                 Set as My Minor
               </button>
             )}
@@ -82,33 +104,36 @@ export default function MinorPanel({
         </div>
       </div>
 
-      {/* ── Progress Card ── */}
+      {/* Progress Card */}
       {minor.hasDetailedCourses && (
-        <div className="branchpanelsearch bg-[#ffffff11] rounded-2xl border border-gray-100 shadow-sm p-4 flex flex-col gap-3">
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-bold text-gray-500">Curriculum Progress</span>
-            <span className="text-sm font-extrabold text-blue-600">
-              {completedCredits} / {minor.requiredCredits} Credits ({progressPercent}%)
+        <div className="surface-card p-5 flex flex-col gap-3">
+          <div className="flex items-center justify-between text-xs">
+            <span className="font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              Curriculum Progress
+            </span>
+            <span className="font-mono font-bold text-[var(--gold-solid)]">
+              {completedCredits} / {minor.requiredCredits} Credits (
+              {progressPercent}%)
             </span>
           </div>
-          <div className="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
+          <div className="h-2.5 w-full overflow-hidden rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
             <div
-              className="bg-blue-600 h-2 rounded-full transition-all duration-500"
+              className="gold-btn h-full rounded-full transition-all duration-500"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
         </div>
       )}
 
-      {/* ── Curriculum List ── */}
+      {/* Syllabus List */}
       {minor.hasDetailedCourses ? (
-        <section className="branchpanelsearch bg-[#ffffff11] rounded-2xl border border-gray-100 shadow-sm overflow-hidden min-w-0 flex flex-col">
-          <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-b border-gray-50 shrink-0">
-            <h2 className="font-semibold flex items-center gap-2 min-w-0">
-              <span className="w-2.5 h-2.5 rounded-full bg-blue-500 inline-block shrink-0" />
-              <span className="truncate">Required Course Syllabus</span>
+        <section className="surface-card overflow-hidden">
+          <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-5 py-3.5">
+            <h2 className="flex items-center gap-2 text-sm font-bold text-[var(--text-primary)]">
+              <span className="h-2 w-2 rounded-full bg-[var(--gold-solid)]" />
+              Required Course Syllabus
             </h2>
-            <span className="text-xs bg-gray-100 text-black font-bold px-2 py-0.5 rounded-full shrink-0 ml-2">
+            <span className="rounded-full bg-[var(--bg-elevated)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--text-secondary)]">
               {courses.length} courses listed
             </span>
           </div>
@@ -120,37 +145,44 @@ export default function MinorPanel({
                 return (
                   <li
                     key={c.courseCode}
-                    className={`flex items-center justify-between gap-3 p-3 rounded-xl border transition-all duration-200
-                      ${isCompleted
-                        ? "bg-green-500/10 border-green-500/20"
-                        : "minor-bg border-gray-200/5"
-                      }`}>
+                    className={`flex items-center justify-between gap-3 rounded-xl border p-3.5 transition-all ${
+                      isCompleted
+                        ? "border-emerald-500/25 bg-emerald-500/8"
+                        : "border-[var(--border-subtle)] bg-[var(--bg-elevated)]/50"
+                    }`}
+                  >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-bold text-sm text-blue-400">{c.courseCode}</span>
-                        <span className="text-xs text-gray-500">· {c.credits} Credits</span>
+                        <span className="font-mono text-xs font-bold text-[var(--gold-solid)]">
+                          {c.courseCode}
+                        </span>
+                        <span className="font-mono text-xs text-[var(--text-muted)]">
+                          · {c.credits} Credits
+                        </span>
                         {c.isMandatory && (
-                          <span className="text-[10px] font-extrabold px-1.5 py-0.2 bg-amber-500/10 text-amber-500 border border-amber-500/20 rounded">
+                          <span className="rounded border border-[var(--gold-border)] bg-[var(--gold-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--gold-solid)]">
                             Mandatory
                           </span>
                         )}
                         {c.note && (
-                          <span className="text-[10px] font-medium px-1.5 py-0.2 bg-blue-500/10 text-blue-400 border border-blue-500/20 rounded">
+                          <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-secondary)]">
                             {c.note}
                           </span>
                         )}
                       </div>
-                      <h4 className="text-sm font-semibold mt-1 text-[var(--text-primary)]">{c.courseName}</h4>
+                      <h4 className="mt-1 text-sm font-semibold text-[var(--text-primary)]">
+                        {c.courseName}
+                      </h4>
                     </div>
 
-                    <div className="shrink-0 flex items-center">
+                    <div className="shrink-0">
                       {isCompleted ? (
-                        <span className="flex items-center gap-1 text-green-500 text-xs font-bold bg-green-500/20 px-2 py-1 rounded-lg">
-                          <FaCheckCircle size={14} />
+                        <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-500">
+                          <FaCheckCircle size={13} />
                           Completed
                         </span>
                       ) : (
-                        <span className="text-xs text-gray-400 font-medium px-2 py-1 bg-white/5 rounded-lg">
+                        <span className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--text-muted)]">
                           Pending
                         </span>
                       )}
@@ -162,11 +194,15 @@ export default function MinorPanel({
           </div>
         </section>
       ) : (
-        <div className="branchpanelsearch bg-[#ffffff11] rounded-2xl border border-gray-100 shadow-sm p-8 text-center flex flex-col items-center justify-center gap-3">
-          <FaLock size={40} className="text-gray-400 mb-2" />
-          <h3 className="text-lg font-bold">Curriculum TBD / Under Review</h3>
-          <p className="text-sm text-gray-500 max-w-md">
-            The course plan for the <strong>{minor.name}</strong> minor is currently under review or has not been published yet in the advisory document. A total of <strong>{minor.requiredCredits} credits</strong> is required.
+        <div className="surface-card p-10 text-center flex flex-col items-center justify-center gap-3">
+          <FaLock size={34} className="text-[var(--text-muted)]" />
+          <h3 className="text-base font-bold text-[var(--text-primary)]">
+            Curriculum Under Review
+          </h3>
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-md">
+            The detailed course plan for <strong>{minor.name}</strong> has not
+            been published yet in the advisory document. A total of{" "}
+            <strong>{minor.requiredCredits} credits</strong> is required.
           </p>
         </div>
       )}

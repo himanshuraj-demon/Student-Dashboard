@@ -1,73 +1,64 @@
-import { FiBookOpen, FiCalendar, FiPieChart, FiAward } from "react-icons/fi";
-import { FaCode } from "react-icons/fa";
-import { CgNotes } from "react-icons/cg";
-import { LuLayoutDashboard,LuCalendar } from "react-icons/lu";
-import { TbListDetails } from "react-icons/tb";
-import { GrPlan } from "react-icons/gr";
+import {
+  LayoutDashboard,
+  CalendarClock,
+  BookOpen,
+  PieChart,
+  Compass,
+  ListChecks,
+  NotebookPen,
+  Code2,
+  CalendarDays,
+  Award,
+} from "lucide-react";
 
 const links = [
   {
     name: "Dashboard",
     key: 1,
     path: "/dashboard",
-    icon: (
-      <LuLayoutDashboard size={22} className="text-[var(--text-secondary)]" />
-    ),
+    icon: <LayoutDashboard size={18} strokeWidth={1.85} />,
   },
   {
     name: "Timetable",
     key: 2,
     path: "/timetable",
-    icon: <FiCalendar size={22} className="text-[var(--text-secondary)]" />,
+    icon: <CalendarClock size={18} strokeWidth={1.85} />,
   },
   {
     name: "Courses",
     key: 3,
     path: "/courses",
-    icon: <FiBookOpen size={22} className="text-[var(--text-secondary)]" />,
+    icon: <BookOpen size={18} strokeWidth={1.85} />,
   },
   {
     name: "Analytics",
     key: 4,
     path: "/analytics",
-    icon: <FiPieChart size={22} className="text-[var(--text-secondary)]" />,
+    icon: <PieChart size={18} strokeWidth={1.85} />,
   },
   {
     name: "Planner",
     key: 5,
     path: "/planner",
-    icon: <GrPlan size={22} className="text-[var(--text-secondary)]" />,
+    icon: <Compass size={18} strokeWidth={1.85} />,
   },
-
   {
     name: "Details",
     key: 6,
     path: "/details",
-    icon: <TbListDetails size={22} className="text-[var(--text-secondary)]" />,
-  },
-  {
-    name: "Work",
-    key: 7,
-    path: "/work",
-    icon: <CgNotes size={22} className="text-[var(--text-secondary)]" />,
-  },
-  {
-    name: "Competitive",
-    key: 8,
-    path: "/competitive",
-    icon: <FaCode size={22} className="text-[var(--text-secondary)]" />,
+    icon: <ListChecks size={18} strokeWidth={1.85} />,
   },
   {
     name: "Calender",
     key: 9,
     path: "/calender",
-    icon: <LuCalendar size={22} className="text-[var(--text-secondary)]" />,
+    icon: <CalendarDays size={18} strokeWidth={1.85} />,
   },
   {
     name: "Minors",
     key: 10,
     path: "/minors",
-    icon: <FiAward size={22} className="text-[var(--text-secondary)]" />,
+    icon: <Award size={18} strokeWidth={1.85} />,
   },
 ];
 

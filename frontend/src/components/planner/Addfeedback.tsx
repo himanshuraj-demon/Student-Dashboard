@@ -68,8 +68,6 @@ export default function AddFeedbackModal({
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({ defaultValues: DEFAULT_VALUES, mode: "onSubmit" });
 
-  // Re-fill the form whenever the modal opens — either with the feedback
-  // being edited, or a clean slate for a brand new entry.
   useEffect(() => {
     if (!isOpen) return;
     if (existingFeedback) {
@@ -89,7 +87,7 @@ export default function AddFeedbackModal({
   }, [isOpen, existingFeedback, reset]);
 
   if (!isOpen) return null;
-  if (currentUser.role !== "ADVISER") return null; // belt-and-suspenders role guard
+  if (currentUser.role !== "ADVISER") return null;
 
   const type = watch("type");
   const tags = watch("tags");
@@ -164,29 +162,30 @@ export default function AddFeedbackModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
-      <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-stone-200 px-6 py-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs px-4">
+      <div className="surface-card max-h-[90vh] w-full max-w-lg overflow-y-auto">
+        <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-6 py-4">
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-indigo-500">
+            <p className="font-mono text-[10px] uppercase tracking-widest text-[var(--gold-solid)]">
               {isEditMode ? "Edit Entry" : "New Entry"}
             </p>
-            <h3 className="font-serif text-lg font-semibold text-stone-800">
+            <h3 className="font-serif text-lg font-bold text-[var(--text-primary)]">
               {isEditMode ? "Edit Your Advice" : "Share Your Advice"}
             </h3>
           </div>
           <button
+            type="button"
             onClick={handleClose}
-            className="rounded-lg p-1.5 text-stone-400 hover:bg-stone-100 hover:text-stone-600">
+            className="rounded-lg p-1.5 text-[var(--text-muted)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] cursor-pointer"
+          >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 px-6 py-5">
-          {/* Type selector */}
           <div>
-            <label className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-stone-400">
-              Advice type
+            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+              Advice Type
             </label>
             <div className="flex gap-2">
               {TYPE_OPTIONS.map((opt) => {
@@ -197,12 +196,13 @@ export default function AddFeedbackModal({
                     key={opt.value}
                     type="button"
                     onClick={() => selectType(opt.value)}
-                    className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium transition ${
+                    className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition cursor-pointer ${
                       isActive
-                        ? "border-indigo-600 bg-indigo-50 text-indigo-700"
-                        : "border-stone-200 text-stone-500 hover:border-stone-300"
-                    }`}>
-                    <Icon className="h-4 w-4" />
+                        ? "border-[var(--gold-border)] bg-[var(--gold-soft)] text-[var(--gold-solid)]"
+                        : "border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)]"
+                    }`}
+                  >
+                    <Icon className="h-3.5 w-3.5" />
                     {opt.label}
                   </button>
                 );
@@ -210,10 +210,9 @@ export default function AddFeedbackModal({
             </div>
           </div>
 
-          {/* Conditional field based on type */}
           {type === "semester" && (
             <div>
-              <label className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-stone-400">
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
                 Semester
               </label>
               <input
@@ -222,37 +221,37 @@ export default function AddFeedbackModal({
                 max={8}
                 placeholder="e.g. 3"
                 {...register("semester")}
-                className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm text-stone-700 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--gold-border)] focus:outline-none"
               />
               {errors.semester && (
-                <p className="mt-1 text-xs text-rose-600">
+                <p className="mt-1 text-xs text-rose-500">
                   {errors.semester.message}
                 </p>
               )}
             </div>
           )}
+
           {type === "course" && (
             <div>
-              <label className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-stone-400">
-                Course code
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                Course Code
               </label>
               <input
                 type="text"
                 placeholder="e.g. ES113"
                 {...register("courseCode")}
-                className="w-full rounded-lg border border-stone-200 px-3 py-2 font-mono text-sm text-stone-700 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2 font-mono text-sm text-[var(--text-primary)] focus:border-[var(--gold-border)] focus:outline-none"
               />
               {errors.courseCode && (
-                <p className="mt-1 text-xs text-rose-600">
+                <p className="mt-1 text-xs text-rose-500">
                   {errors.courseCode.message}
                 </p>
               )}
             </div>
           )}
 
-          {/* Title */}
           <div>
-            <label className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-stone-400">
+            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
               Title
             </label>
             <input
@@ -265,18 +264,17 @@ export default function AddFeedbackModal({
                 },
                 maxLength: { value: 50, message: "Max length is 50" },
               })}
-              className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm text-stone-700 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--gold-border)] focus:outline-none"
             />
             {errors.title && (
-              <p className="mt-1 text-xs text-rose-600">
+              <p className="mt-1 text-xs text-rose-500">
                 {errors.title.message}
               </p>
             )}
           </div>
 
-          {/* Content */}
           <div>
-            <label className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-stone-400">
+            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
               Advice
             </label>
             <textarea
@@ -289,18 +287,17 @@ export default function AddFeedbackModal({
                 },
                 maxLength: { value: 200, message: "Max length is 200" },
               })}
-              className="w-full resize-none rounded-lg border border-stone-200 px-3 py-2 text-sm text-stone-700 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              className="w-full resize-none rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--gold-border)] focus:outline-none"
             />
             {errors.content && (
-              <p className="mt-1 text-xs text-rose-600">
+              <p className="mt-1 text-xs text-rose-500">
                 {errors.content.message}
               </p>
             )}
           </div>
 
-          {/* Tags */}
           <div>
-            <label className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-stone-400">
+            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
               Tags
             </label>
             <div className="flex flex-wrap gap-2">
@@ -311,11 +308,12 @@ export default function AddFeedbackModal({
                     key={tag}
                     type="button"
                     onClick={() => toggleTag(tag)}
-                    className={`rounded-full border px-2.5 py-1 font-mono text-xs transition ${
+                    className={`rounded-full border px-2.5 py-1 font-mono text-xs transition cursor-pointer ${
                       isActive
-                        ? "border-indigo-600 bg-indigo-50 text-indigo-700"
-                        : "border-stone-200 text-stone-500 hover:border-stone-300"
-                    }`}>
+                        ? "border-[var(--gold-border)] bg-[var(--gold-soft)] text-[var(--gold-solid)]"
+                        : "border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-muted)]"
+                    }`}
+                  >
                     #{tag}
                   </button>
                 );
@@ -324,20 +322,22 @@ export default function AddFeedbackModal({
           </div>
 
           {errors.root && (
-            <p className="text-sm text-rose-600">{errors.root.message}</p>
+            <p className="text-xs text-rose-500">{errors.root.message}</p>
           )}
 
           <div className="flex justify-end gap-2 pt-2">
             <button
               type="button"
               onClick={handleClose}
-              className="rounded-lg px-4 py-2 text-sm font-medium text-stone-500 hover:bg-stone-100">
+              className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-2 text-xs font-semibold text-[var(--text-secondary)] cursor-pointer"
+            >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700 disabled:opacity-50">
+              className="gold-btn rounded-xl px-4 py-2 text-xs font-semibold disabled:opacity-50 cursor-pointer"
+            >
               {isSubmitting
                 ? isEditMode
                   ? "Saving…"

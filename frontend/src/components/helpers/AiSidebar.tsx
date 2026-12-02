@@ -1,4 +1,5 @@
 "use client";
+
 import ReactMarkdown from "react-markdown";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -10,7 +11,7 @@ import {
   LuSparkles,
   LuZap,
 } from "react-icons/lu";
-import "../../pages/css/aisidebar.css";
+import "../../views/css/aisidebar.css";
 import api from "../../services/api";
 
 interface ChatMessage {
@@ -84,7 +85,8 @@ const AiSidebar = ({ setAiOpen }: AiSidebarProps) => {
       content: input,
       timestamp: new Date().toISOString(),
     };
-    setMessages((prev) => [...prev, userMessage]);
+    const updatedHistory = [...messages, userMessage];
+    setMessages(updatedHistory);
     reset();
 
     if (textareaRef.current) {
@@ -93,8 +95,6 @@ const AiSidebar = ({ setAiOpen }: AiSidebarProps) => {
 
     setIsTyping(true);
     try {
-      const updatedHistory = [...messages, userMessage];
-      setMessages(updatedHistory);
       const res = await api.post("/api/ai-chat", {
         message: input,
         history: updatedHistory,
@@ -130,14 +130,13 @@ const AiSidebar = ({ setAiOpen }: AiSidebarProps) => {
     }
   };
 
-  /* Register textarea with ref forwarding for auto-grow */
   const { ref: rhfRef, ...textareaProps } = register("inputText", {
     required: "Message cannot be empty",
     maxLength: { value: 2000, message: "Max 2000 characters" },
   });
 
   return (
-    <div className="ai-sidebar">
+    <aside className="ai-sidebar">
       <div className="ai-sidebar__header">
         <div className="ai-sidebar__title">
           <LuBotMessageSquare className="ai-sidebar__title-icon" />
@@ -150,9 +149,11 @@ const AiSidebar = ({ setAiOpen }: AiSidebarProps) => {
         </div>
 
         <button
+          type="button"
           className="ai-sidebar__close"
           onClick={() => setAiOpen(false)}
-          aria-label="Close AI sidebar">
+          aria-label="Close AI sidebar"
+        >
           <LuPanelRightClose size={18} />
         </button>
       </div>
@@ -163,7 +164,7 @@ const AiSidebar = ({ setAiOpen }: AiSidebarProps) => {
             <LuSparkles className="ai-sidebar__empty-icon" />
             <p className="ai-sidebar__empty-title">How can I help you?</p>
             <p className="ai-sidebar__empty-sub">
-              Ask me anything — I'm here to assist you instantly.
+              Ask about courses, semester workload, prerequisites, or study plans.
             </p>
           </div>
         ) : (
@@ -173,14 +174,15 @@ const AiSidebar = ({ setAiOpen }: AiSidebarProps) => {
                 key={msg.id}
                 className={`ai-message ${
                   msg.role === "user" ? "ai-message--user" : "ai-message--ai"
-                }`}>
-                {/* Avatar */}
+                }`}
+              >
                 <div
                   className={`ai-message__avatar ${
                     msg.role === "user"
                       ? "ai-message__avatar--user"
                       : "ai-message__avatar--ai"
-                  }`}>
+                  }`}
+                >
                   {msg.role === "user" ? (
                     <LuUser size={14} />
                   ) : (
@@ -194,7 +196,8 @@ const AiSidebar = ({ setAiOpen }: AiSidebarProps) => {
                       msg.role === "user"
                         ? "ai-message__bubble--user"
                         : "ai-message__bubble--ai"
-                    }`}>
+                    }`}
+                  >
                     <ReactMarkdown>{msg.content}</ReactMarkdown>
                   </div>
                   <span className="ai-message__time">
@@ -230,7 +233,8 @@ const AiSidebar = ({ setAiOpen }: AiSidebarProps) => {
         <form
           className="ai-sidebar__form"
           onSubmit={handleSubmit(onSubmit)}
-          noValidate>
+          noValidate
+        >
           <textarea
             {...textareaProps}
             ref={(el) => {
@@ -253,7 +257,8 @@ const AiSidebar = ({ setAiOpen }: AiSidebarProps) => {
             type="submit"
             className="ai-sidebar__send"
             disabled={isSubmitting || isTyping || !inputValue?.trim()}
-            aria-label="Send message">
+            aria-label="Send message"
+          >
             <LuSend size={15} />
           </button>
         </form>
@@ -262,7 +267,7 @@ const AiSidebar = ({ setAiOpen }: AiSidebarProps) => {
           <p className="ai-sidebar__error">{errors.inputText.message}</p>
         )}
       </div>
-    </div>
+    </aside>
   );
 };
 

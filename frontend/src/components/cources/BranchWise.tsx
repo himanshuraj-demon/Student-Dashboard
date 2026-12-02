@@ -1,25 +1,27 @@
-import { useState, useMemo } from "react";
-import { branches, courseMasterList,scienceandmathbascket } from "../../../constants/courses";
-import { useAuth } from "../../hooks/useAuth";
+"use client";
 
-import type { Course, CourseBasket } from "../../../constants/types";
-import type { Branch } from "../../../constants/types";
+import { useState, useMemo } from "react";
+import {
+  branches,
+  courseMasterList,
+  scienceandmathbascket,
+} from "../../../constants/courses";
+import { useAuth } from "../../hooks/useAuth";
+import type { Course, CourseBasket, Branch } from "../../../constants/types";
 import BranchPanel from "./BranchPanel";
 import AllCoursesPanel from "./AllCoursesPanel";
+import { Search } from "lucide-react";
 
-// ─── SIDEBAR TABS ─────────────────────────────────────────────────────────────
 type SidebarView = "branches" | "all-courses";
 type BranchKey = keyof typeof branches;
 interface ExpandedBasketsState {
   [basketName: string]: boolean;
 }
 
-// ─── MAIN COMPONENT ───────────────────────────────────────────────────────────
 export default function BranchCourses() {
   const { user, yourCourses } = useAuth();
   const branchNames = Object.keys(branches) as string[];
 
-  // Sidebar state
   const [sidebarView, setSidebarView] = useState<SidebarView>("branches");
   const [selected, setSelected] = useState<string>(
     user?.details?.branch || branchNames[0],
@@ -78,6 +80,7 @@ export default function BranchCourses() {
         course.title.toLowerCase().includes(q),
     );
   }, [allCoursesQuery]);
+
   const allSceinceandMathBasket = useMemo(() => {
     const q = allCoursesQuery.toLowerCase();
     return Object.entries(scienceandmathbascket).filter(
@@ -113,21 +116,30 @@ export default function BranchCourses() {
   }, [yourCoursesDetails, allCoursesQuery]);
 
   return (
-    <div className="flex flex-col md:flex-row gap-4 p-1 md:p-4 min-h-screen bg-[rgba(59,130,246,0.06)] font-sans overflow-x-hidden overflow-y-scroll h-fit md:h-dvh">
-      <aside className="w-full md:w-64 shrink-0 flex flex-col gap-3">
-        <div className="flex rounded-xl overflow-hidden border border-gray-300 bg-[rgba(59,130,246,0.06)] shadow-sm">
+    <div className="flex flex-col md:flex-row gap-5 p-4 sm:p-6 min-h-[calc(100dvh-4rem)] bg-[var(--bg-canvas)]">
+      {/* Sidebar */}
+      <aside className="w-full md:w-72 shrink-0 flex flex-col gap-3">
+        <div className="grid grid-cols-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1">
           <button
+            type="button"
             onClick={() => setSidebarView("branches")}
-            className={`flex-1 py-2 text-xs font-semibold transition-colors
-              ${sidebarView === "branches" ? "bg-blue-600 text-white" : "text-gray-500 hover:bg-gray-50"}`}>
+            className={`rounded-lg py-2 text-xs font-semibold transition-all cursor-pointer ${
+              sidebarView === "branches"
+                ? "gold-btn"
+                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            }`}
+          >
             Branches
           </button>
           <button
-            onClick={() => {
-              setSidebarView("all-courses");
-            }}
-            className={`flex-1 py-2 text-xs font-semibold transition-colors
-              ${sidebarView === "all-courses" ? "bg-blue-600 text-white" : "text-gray-500 hover:bg-gray-50"}`}>
+            type="button"
+            onClick={() => setSidebarView("all-courses")}
+            className={`rounded-lg py-2 text-xs font-semibold transition-all cursor-pointer ${
+              sidebarView === "all-courses"
+                ? "gold-btn"
+                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            }`}
+          >
             All Courses
           </button>
         </div>
@@ -135,27 +147,19 @@ export default function BranchCourses() {
         {sidebarView === "branches" ? (
           <>
             <div className="relative">
-              <svg
-                className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"
-                />
-              </svg>
+              <Search
+                size={15}
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]"
+              />
               <input
-                className="w-full pl-9 pr-3 py-2 text-sm rounded-xl border text-black border-gray-200 bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-300 placeholder:text-gray-400"
+                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] pl-9 pr-3 py-2 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--gold-border)] focus:outline-none"
                 placeholder="Search branches…"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
             </div>
 
-            <ul className="flex flex-col gap-1">
+            <ul className="flex flex-col gap-1.5">
               {filteredBranches.map((name) => {
                 const b = branches[name as keyof typeof branches];
                 const isActive = selected === name;
@@ -163,12 +167,22 @@ export default function BranchCourses() {
                 return (
                   <li key={name}>
                     <button
+                      type="button"
                       onClick={() => setSelected(name)}
-                      className={`w-full text-left px-3 py-2.5 rounded-xl text-sm transition-all flex items-center justify-between gap-2
-                        ${isActive ? "bg-blue-600 text-white shadow-md" : "branchpanelsearch bg-[#ffffff11] hover:bg-blue-300 border border-gray-300"}`}>
+                      className={`w-full text-left px-3 py-2.5 rounded-xl text-xs transition-all flex items-center justify-between gap-2 cursor-pointer border ${
+                        isActive
+                          ? "bg-[var(--bg-elevated)] border-[var(--gold-border)] text-[var(--text-primary)] shadow-xs"
+                          : "bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                      }`}
+                    >
                       <div className="flex items-center gap-2 min-w-0">
                         <span
-                          className={`text-xs font-bold px-1.5 py-0.5 rounded ${isActive ? "bg-blue-500 text-white" : "bg-gray-100 text-gray-500"}`}>
+                          className={`font-mono text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                            isActive
+                              ? "bg-[var(--gold-soft)] text-[var(--gold-solid)]"
+                              : "bg-[var(--bg-elevated)] text-[var(--text-muted)]"
+                          }`}
+                        >
                           {b.branchCode}
                         </span>
                         <span className="truncate font-medium">
@@ -176,8 +190,7 @@ export default function BranchCourses() {
                         </span>
                       </div>
                       {isUser && (
-                        <span
-                          className={`text-xs shrink-0 font-semibold px-1.5 py-0.5 rounded-full ${isActive ? "bg-white text-blue-600" : "bg-blue-100 text-blue-600"}`}>
+                        <span className="text-[10px] shrink-0 font-semibold px-2 py-0.5 rounded-full border border-[var(--gold-border)] bg-[var(--gold-soft)] text-[var(--gold-solid)]">
                           You
                         </span>
                       )}
@@ -186,39 +199,44 @@ export default function BranchCourses() {
                 );
               })}
               {filteredBranches.length === 0 && (
-                <p className="text-sm text-gray-400 text-center py-4">
+                <p className="text-xs text-[var(--text-muted)] text-center py-4">
                   No branches found
                 </p>
               )}
             </ul>
           </>
         ) : (
-          /* All Courses sidebar info — constrained for mobile */
-          <div className="branchpanelsearch bg-[#ffffff11] rounded-2xl border border-gray-100 shadow-sm p-4 flex flex-col gap-3 w-full overflow-hidden">
+          <div className="surface-card p-5 flex flex-col gap-4">
             <div className="text-center">
-              <div className="text-2xl font-bold ">
+              <div className="font-mono text-2xl font-bold text-[var(--text-primary)]">
                 {Object.keys(courseMasterList).length}
               </div>
-              <div className="text-xs text-gray-500">Total Courses</div>
+              <div className="text-xs text-[var(--text-muted)]">
+                Total Courses
+              </div>
             </div>
-            <div className="h-px bg-gray-100" />
+            <div className="h-px bg-[var(--border-subtle)]" />
             <div className="text-center">
-              <div className="text-2xl font-bold text-blue-600">
+              <div className="font-mono text-2xl font-bold text-[var(--gold-solid)]">
                 {yourCourses?.length ?? 0}
               </div>
-              <div className="text-xs text-gray-500">Your Completed</div>
+              <div className="text-xs text-[var(--text-muted)]">
+                Your Completed
+              </div>
             </div>
+            <div className="h-px bg-[var(--border-subtle)]" />
             <div className="text-center">
-              <div className="text-2xl font-bold text-green-600">
+              <div className="font-mono text-2xl font-bold text-emerald-500">
                 {yourCoursesFiltered.reduce((sum, c) => sum + c.credits, 0)} cr
               </div>
-              <div className="text-xs text-gray-500">Credits Completed</div>
+              <div className="text-xs text-[var(--text-muted)]">
+                Credits Completed
+              </div>
             </div>
           </div>
         )}
       </aside>
 
-      {/* ── Main Panel ── */}
       {sidebarView === "branches" ? (
         <BranchPanel
           branch={branch}

@@ -1,11 +1,14 @@
+"use client";
+
 import type { Course } from "../../../constants/types";
 import { CourseRow } from "../../../constants/functions";
+import { Search, X } from "lucide-react";
 
 interface AllCoursesPanelProps {
   allCoursesQuery: string;
   setAllCoursesQuery: React.Dispatch<React.SetStateAction<string>>;
   allCoursesFiltered: [string, Course][];
-  allSceinceBasket:[string, Course][];
+  allSceinceBasket: [string, Course][];
   yourCoursesFiltered: Course[];
   yourCourses: string[] | null;
 }
@@ -19,68 +22,58 @@ export default function AllCoursesPanel({
   yourCourses,
 }: AllCoursesPanelProps) {
   return (
-    <main className="flex-1 min-w-0 overflow-hidden flex flex-col gap-4 h-fit">
-      <div className="sticky top-0 z-20 bg-[#ffffff11] branchpanelsearch rounded-2xl border border-gray-100 shadow-sm p-4 sm:p-5 backdrop-blur-sm">
-        <div className="flex items-center justify-between gap-3">
-          <div className="min-w-0">
-            <h1 className="text-xl font-bold">
-              IIT Gandhinagar Course Progress Tracker
-            </h1>
-            <p className="text-sm mt-0.5">
-              Browse all IIT Gandhinagar courses and track your academic
-              progress. View completed courses, earned credits, remaining degree
-              requirements, and available course options to plan your academic
-              journey effectively.
-            </p>
-          </div>
-        </div>
+    <main className="flex-1 min-w-0 flex flex-col gap-4">
+      <div className="surface-card p-5 sm:p-6">
+        <h1 className="text-xl font-bold text-[var(--text-primary)]">
+          IIT Gandhinagar Course Progress Tracker
+        </h1>
+        <p className="mt-1 text-xs sm:text-sm text-[var(--text-secondary)]">
+          Browse all institute courses, track completed credits, and search the
+          science &amp; math baskets.
+        </p>
       </div>
 
-      <div className="sticky top-18 z-10  w-full">
-        <svg
-          className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor">
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"
-          />
-        </svg>
+      <div className="relative">
+        <Search
+          size={15}
+          className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]"
+        />
         <input
-          className="w-full pl-9 pr-8 py-2.5 text-sm rounded-xl border font-semibold border-gray-200 branchpanelsearch bg-[#ffffff11] shadow-sm focus:outline-none focus:ring-2 focus:ring-violet-300 placeholder:text-gray-400"
+          className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] pl-9 pr-9 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--gold-border)] focus:outline-none"
           placeholder="Search courses by name or code…"
           value={allCoursesQuery}
           onChange={(e) => setAllCoursesQuery(e.target.value)}
         />
         {allCoursesQuery && (
           <button
+            type="button"
             onClick={() => setAllCoursesQuery("")}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
-            ✕
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+          >
+            <X size={15} />
           </button>
         )}
       </div>
-      <section className="branchpanelsearch bg-[#ffffff11] rounded-2xl border border-gray-100 shadow-sm overflow-hidden min-w-0 flex flex-col">
-        <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-b border-gray-50 shrink-0">
-          <h2 className="font-semibold flex items-center gap-2 min-w-0">
-            <span className="w-2.5 h-2.5 rounded-full bg-green-500 inline-block shrink-0" />
-            <span className="truncate">Your Courses</span>
+
+      {/* Your Courses */}
+      <section className="surface-card overflow-hidden">
+        <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-5 py-3.5">
+          <h2 className="flex items-center gap-2 text-sm font-bold text-[var(--text-primary)]">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            Your Completed Courses
           </h2>
           {yourCourses !== null && (
-            <div className="flex items-center gap-1.5 shrink-0 ml-2">
-              <span className="text-xs bg-green-100 text-green-700 font-bold px-2 py-0.5 rounded-full">
+            <div className="flex items-center gap-1.5">
+              <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-500">
                 {yourCoursesFiltered.length} courses
               </span>
-              <span className="text-xs bg-gray-100 font-bold px-2 py-0.5 rounded-full text-black">
+              <span className="rounded-full bg-[var(--bg-elevated)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--text-primary)]">
                 {yourCoursesFiltered.reduce((sum, c) => sum + c.credits, 0)} cr
               </span>
             </div>
           )}
         </div>
-        <div className="overflow-y-auto p-3 h-fit">
+        <div className="p-3">
           {yourCoursesFiltered.length > 0 ? (
             <ul className="flex flex-col gap-1.5">
               {yourCoursesFiltered.map((c) => (
@@ -93,28 +86,27 @@ export default function AllCoursesPanel({
               ))}
             </ul>
           ) : (
-            <div className="text-center py-8">
-              <p className="text-sm text-gray-400">
-                {allCoursesQuery
-                  ? "No completed courses match your search"
-                  : 'No courses added yet. Click "Add Courses" to get started.'}
-              </p>
-            </div>
+            <p className="py-8 text-center text-xs text-[var(--text-muted)]">
+              {allCoursesQuery
+                ? "No completed courses match your search"
+                : "No courses added yet. Import grades in Analytics to sync."}
+            </p>
           )}
         </div>
       </section>
-      <section className="branchpanelsearch bg-[#ffffff11] rounded-2xl border border-gray-100 shadow-sm overflow-hidden min-w-0 flex flex-col flex-1 min-h-0">
-        <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-b border-gray-50 shrink-0">
-          <h2 className="font-semibold flex items-center gap-2 min-w-0">
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block shrink-0" />
-            <span className="truncate">Science And Math Basket</span>
+
+      {/* Science & Math Basket */}
+      <section className="surface-card overflow-hidden">
+        <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-5 py-3.5">
+          <h2 className="flex items-center gap-2 text-sm font-bold text-[var(--text-primary)]">
+            <span className="h-2 w-2 rounded-full bg-[var(--gold-solid)]" />
+            Science &amp; Math Basket
           </h2>
-          <span className="text-xs bg-gray-100 text-black font-bold px-2 py-0.5 rounded-full shrink-0 ml-2">
+          <span className="rounded-full bg-[var(--bg-elevated)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--text-secondary)]">
             {allSceinceBasket.length} courses
           </span>
         </div>
-
-        <ul className="flex flex-col gap-1.5 p-3 overflow-y-auto max-h-96 ">
+        <ul className="flex flex-col gap-1.5 p-3 overflow-y-auto max-h-96">
           {allSceinceBasket.length > 0 ? (
             allSceinceBasket.map(([code, course]) => (
               <CourseRow
@@ -125,24 +117,25 @@ export default function AllCoursesPanel({
               />
             ))
           ) : (
-            <p className="text-sm text-gray-400 text-center py-3">
+            <p className="py-4 text-center text-xs text-[var(--text-muted)]">
               No courses match your search
             </p>
           )}
         </ul>
       </section>
-      <section className="branchpanelsearch bg-[#ffffff11] rounded-2xl border border-gray-100 shadow-sm overflow-hidden min-w-0 flex flex-col flex-1 min-h-0">
-        <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-b border-gray-50 shrink-0">
-          <h2 className="font-semibold flex items-center gap-2 min-w-0">
-            <span className="w-2.5 h-2.5 rounded-full bg-violet-400 inline-block shrink-0" />
-            <span className="truncate">Course Catalogue</span>
+
+      {/* Full Catalogue */}
+      <section className="surface-card overflow-hidden">
+        <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-5 py-3.5">
+          <h2 className="flex items-center gap-2 text-sm font-bold text-[var(--text-primary)]">
+            <span className="h-2 w-2 rounded-full bg-sky-500" />
+            Course Catalogue
           </h2>
-          <span className="text-xs bg-gray-100 text-black font-bold px-2 py-0.5 rounded-full shrink-0 ml-2">
+          <span className="rounded-full bg-[var(--bg-elevated)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--text-secondary)]">
             {allCoursesFiltered.length} courses
           </span>
         </div>
-
-        <ul className="flex flex-col gap-1.5 p-3 overflow-y-auto max-h-96 ">
+        <ul className="flex flex-col gap-1.5 p-3 overflow-y-auto max-h-96">
           {allCoursesFiltered.length > 0 ? (
             allCoursesFiltered.map(([code, course]) => (
               <CourseRow
@@ -153,7 +146,7 @@ export default function AllCoursesPanel({
               />
             ))
           ) : (
-            <p className="text-sm text-gray-400 text-center py-3">
+            <p className="py-4 text-center text-xs text-[var(--text-muted)]">
               No courses match your search
             </p>
           )}

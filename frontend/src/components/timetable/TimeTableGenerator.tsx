@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useMemo, useState, useRef, useCallback } from "react";
 import { toPng } from "html-to-image";
 import {
@@ -7,6 +9,9 @@ import {
   type ResolvedEvent,
   type EventCardProps,
 } from "../../../constants/timetabletypes";
+import { SlSizeFullscreen } from "react-icons/sl";
+import { FaPlus, FaDownload } from "react-icons/fa";
+import { IoClose } from "react-icons/io5";
 
 const SLOT_ROWS: SlotRow[] = [
   { Slot: "8:30 - 9:50", M: "A1", T: "B1", W: "A2", Th: "C2", F: "B2" },
@@ -17,9 +22,6 @@ const SLOT_ROWS: SlotRow[] = [
   { Slot: "15:30 - 16:50", M: "K1", T: "L1", W: "M1", Th: "L2", F: "M2" },
   { Slot: "17:00 - 18:20", M: "H1", T: "N1", W: "P1", Th: "N2", F: "P2" },
 ];
-import { SlSizeFullscreen } from "react-icons/sl";
-import { FaPlus, FaDownload } from "react-icons/fa";
-import { IoClose } from "react-icons/io5";
 
 const DAY_KEYS: (keyof Omit<SlotRow, "Slot">)[] = ["M", "T", "W", "Th", "F"];
 const DAY_LABELS: Record<string, string> = {
@@ -30,50 +32,50 @@ const DAY_LABELS: Record<string, string> = {
   F: "Fri",
 };
 const COLOR_CYCLE: EventColor[] = [
+  "amber",
   "blue",
-  "purple",
   "green",
+  "purple",
   "pink",
   "amber",
   "blue",
-  "purple",
   "green",
+  "purple",
   "pink",
-  "amber",
 ];
 const COLOR_STYLES: Record<
   EventColor,
   { card: string; time: string; title: string }
 > = {
   blue: {
-    card: "bg-blue-50 border border-dashed border-blue-200",
-    time: "text-blue-500",
-    title: "text-blue-900",
+    card: "bg-sky-500/10 border border-sky-500/30",
+    time: "text-sky-500",
+    title: "text-[var(--text-primary)]",
   },
   purple: {
-    card: "bg-violet-50 border border-dashed border-violet-200",
-    time: "text-violet-500",
-    title: "text-violet-900",
+    card: "bg-violet-500/10 border border-violet-500/30",
+    time: "text-violet-400",
+    title: "text-[var(--text-primary)]",
   },
   green: {
-    card: "bg-emerald-50 border border-dashed border-emerald-200",
+    card: "bg-emerald-500/10 border border-emerald-500/30",
     time: "text-emerald-500",
-    title: "text-emerald-900",
+    title: "text-[var(--text-primary)]",
   },
   pink: {
-    card: "bg-pink-50 border border-dashed border-pink-200",
-    time: "text-pink-500",
-    title: "text-pink-900",
+    card: "bg-pink-500/10 border border-pink-500/30",
+    time: "text-pink-400",
+    title: "text-[var(--text-primary)]",
   },
   amber: {
-    card: "bg-amber-50 border border-dashed border-amber-200",
-    time: "text-amber-500",
-    title: "text-amber-900",
+    card: "bg-[var(--gold-soft)] border border-[var(--gold-border)]",
+    time: "text-[var(--gold-solid)]",
+    title: "text-[var(--text-primary)]",
   },
   red: {
-    card: "bg-red-500 border border-dashed border-amber-200",
-    time: "text-black",
-    title: "text-black",
+    card: "bg-rose-500/20 border border-rose-500/50",
+    time: "text-rose-400",
+    title: "text-rose-200",
   },
 };
 
@@ -101,12 +103,10 @@ function extractRoom(raw: string): string {
 
 function buildSlotMap(courses: CourseEntry[]) {
   const slotMap = new Map<string, ResolvedEvent[]>();
-
   let colorIdx = 0;
 
   courses.forEach((course) => {
     if (!course["Course Name"]) return;
-
     const color = COLOR_CYCLE[colorIdx % COLOR_CYCLE.length];
     colorIdx++;
 
@@ -123,16 +123,12 @@ function buildSlotMap(courses: CourseEntry[]) {
           currentBlock += char;
         } else if (char === ")") {
           parenDepth = Math.max(0, parenDepth - 1);
-          if (parenDepth === 0) {
-            hasClosedParenInBlock = true;
-          }
+          if (parenDepth === 0) hasClosedParenInBlock = true;
           currentBlock += char;
         } else if (parenDepth === 0) {
           if (char === ",") {
             if (hasClosedParenInBlock) {
-              if (currentBlock.trim()) {
-                blocks.push(currentBlock.trim());
-              }
+              if (currentBlock.trim()) blocks.push(currentBlock.trim());
               currentBlock = "";
               hasClosedParenInBlock = false;
             } else {
@@ -149,9 +145,7 @@ function buildSlotMap(courses: CourseEntry[]) {
             if (nextNonWhitespace === "(") {
               currentBlock += char;
             } else {
-              if (currentBlock.trim()) {
-                blocks.push(currentBlock.trim());
-              }
+              if (currentBlock.trim()) blocks.push(currentBlock.trim());
               currentBlock = "";
               hasClosedParenInBlock = false;
             }
@@ -162,9 +156,7 @@ function buildSlotMap(courses: CourseEntry[]) {
           currentBlock += char;
         }
       }
-      if (currentBlock.trim()) {
-        blocks.push(currentBlock.trim());
-      }
+      if (currentBlock.trim()) blocks.push(currentBlock.trim());
 
       blocks.forEach((block) => {
         const room = extractRoom(block);
@@ -184,10 +176,7 @@ function buildSlotMap(courses: CourseEntry[]) {
             color,
           };
 
-          if (!slotMap.has(code)) {
-            slotMap.set(code, []);
-          }
-
+          if (!slotMap.has(code)) slotMap.set(code, []);
           slotMap.get(code)!.push(event);
         });
       });
@@ -212,19 +201,20 @@ const EventCard: React.FC<EventCardProps> = ({
 
   return (
     <div
-      className={`absolute left-1 right-1 rounded-lg px-2 py-2 overflow-hidden overflow-y-clip cursor-pointer hover:brightness-95 transition-all ${card} m-1`}
-      style={{ top: topPx, height: heightPx + 3 }}>
-      <p className={`md:text-[9px] text-[8px] font-semibold mb-0.5 ${time}`}>
+      className={`absolute left-1 right-1 rounded-xl px-2.5 py-2 overflow-hidden transition-all ${card} m-1`}
+      style={{ top: topPx, height: heightPx + 3 }}
+    >
+      <p className={`text-[9px] font-mono font-semibold mb-0.5 ${time}`}>
         {formatDecimalHour(start)} – {formatDecimalHour(end)}
       </p>
       <p
-        className={`md:text-sm text-[10px] font-semibold leading-snug ${title}`}>
+        className={`md:text-xs text-[10px] font-bold leading-snug line-clamp-2 ${title}`}
+      >
         {event.courseName}
       </p>
-      <p className={`md:text-[10px] text-[7px] mt-0.5 text-black`}>
+      <p className="text-[9px] mt-0.5 text-[var(--text-secondary)] truncate">
         {event.courseCode}
-        {event.room ? ` · ${event.room}` : ""}
-        {" · "}
+        {event.room ? ` · ${event.room}` : ""} ·{" "}
         <span className="italic">{event.type}</span>
       </p>
     </div>
@@ -242,8 +232,7 @@ const TimeTableGenerator: React.FC<TimeTableProp> = ({
 }) => {
   const slotMap = useMemo(() => buildSlotMap(courses), [courses]);
   const conflicts = [...slotMap.entries()].filter(
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    ([_, events]) => events.length > 1,
+    ([, events]) => events.length > 1,
   );
   const totalCredits = useMemo(() => {
     return courses.reduce((sum, c) => sum + (c.Credits ?? 3), 0);
@@ -251,20 +240,13 @@ const TimeTableGenerator: React.FC<TimeTableProp> = ({
   const [isFullscreen, setIsFullscreen] = useState(false);
   const printRef = useRef<HTMLDivElement>(null);
 
-  const handleFullscreen = useCallback(() => {
-    setIsFullscreen(true);
-  }, []);
-
-  const handleCloseFullscreen = useCallback(() => {
-    setIsFullscreen(false);
-  }, []);
+  const handleFullscreen = useCallback(() => setIsFullscreen(true), []);
+  const handleCloseFullscreen = useCallback(() => setIsFullscreen(false), []);
 
   const downloadPNG = async () => {
     const node = document.getElementById("timetable");
-    if (node) node.classList.add("export-mode");
-
     if (!node) return;
-
+    node.classList.add("export-mode");
     try {
       const dataUrl = await toPng(node, {
         cacheBust: true,
@@ -272,24 +254,22 @@ const TimeTableGenerator: React.FC<TimeTableProp> = ({
         width: node.scrollWidth,
         height: node.scrollHeight,
       });
-
       const link = document.createElement("a");
       link.download = "timetable.png";
       link.href = dataUrl;
       link.click();
-      node.classList.remove("export-mode");
     } catch (error) {
       console.error(error);
+    } finally {
+      node.classList.remove("export-mode");
     }
   };
 
   const downloadPDF = async () => {
     const node = document.getElementById("timetable");
-    const {default :jsPDF}=await import("jspdf")
-    if (node) node.classList.add("export-mode");
-
     if (!node) return;
-
+    const { default: jsPDF } = await import("jspdf");
+    node.classList.add("export-mode");
     try {
       const dataUrl = await toPng(node, {
         cacheBust: true,
@@ -305,27 +285,22 @@ const TimeTableGenerator: React.FC<TimeTableProp> = ({
       });
 
       const img = new Image();
-
       img.onload = () => {
         const pageWidth = pdf.internal.pageSize.getWidth();
         const pageHeight = pdf.internal.pageSize.getHeight();
-
         const imgWidth = pageWidth;
         const imgHeight = (img.height * imgWidth) / img.width;
-
         const y = Math.max(0, (pageHeight - imgHeight) / 2);
-
         pdf.addImage(dataUrl, "PNG", 0, y, imgWidth, imgHeight);
         pdf.save("timetable.pdf");
       };
-
       img.src = dataUrl;
-      node.classList.remove("export-mode");
     } catch (error) {
       console.error(error);
+    } finally {
+      node.classList.remove("export-mode");
     }
   };
-
 
   const firstStart = parseSlot(SLOT_ROWS[0].Slot).start;
   const lastEnd = parseSlot(SLOT_ROWS[SLOT_ROWS.length - 1].Slot).end;
@@ -341,162 +316,142 @@ const TimeTableGenerator: React.FC<TimeTableProp> = ({
     <div
       className={
         isFullscreen
-          ? "fixed inset-0 z-50 bg-black flex flex-col"
-          : "universal p-2 w-full md:w-auto rounded-2xl bg-[#ffffff11]"
-      }>
-      {!isFullscreen && (
-        <div className="flex justify-between items-center px-2 pt-1 pb-0 flex-wrap gap-2">
+          ? "fixed inset-0 z-50 bg-[var(--bg-canvas)] flex flex-col p-4"
+          : "space-y-4"
+      }
+    >
+      {!isFullscreen ? (
+        <div className="flex justify-between items-center flex-wrap gap-3">
           <button
-            className="bg-blue-600 text-white rounded-2xl p-2 flex justify-center gap-2 mb-2 items-center cursor-pointer hover:bg-blue-700 transition-all font-semibold"
-            onClick={() => setAdding(true)}>
-            <FaPlus /> Add Courses
+            type="button"
+            className="gold-btn inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold cursor-pointer"
+            onClick={() => setAdding(true)}
+          >
+            <FaPlus size={12} /> Add Courses
           </button>
-          <div className="flex items-center gap-3 mb-2">
-            <span className="text-xs font-semibold px-2.5 py-1.5 bg-white/10 rounded-lg border border-white/20">
-              Total Credits: <span className="text-blue-400 font-extrabold">{totalCredits}</span>
+          <div className="flex items-center gap-2.5">
+            <span className="rounded-xl border border-[var(--gold-border)] bg-[var(--gold-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--gold-solid)]">
+              Total Credits:{" "}
+              <span className="font-mono font-bold">{totalCredits}</span>
             </span>
             <button
+              type="button"
               onClick={handleFullscreen}
-              title="Fullscreen"
-              className="flex items-center gap-3 bg-white/10 hover:bg-white/20 timetable text-xs font-medium px-3 py-1.5 rounded-lg transition-all border border-white/20 cursor-pointer">
+              className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--gold-border)] cursor-pointer"
+            >
               <SlSizeFullscreen size={12} />
-              Fullscreen
+              Fullscreen &amp; Export
             </button>
           </div>
         </div>
-      )}
-      {isFullscreen && (
-        <div className="flex justify-between items-center px-4 pt-3 pb-2 shrink-0">
-          <span className="text-xs font-semibold px-2.5 py-1.5 bg-white/10 text-white rounded-lg border border-white/20">
-            Total Credits: <span className="text-blue-400 font-extrabold">{totalCredits}</span>
+      ) : (
+        <div className="flex justify-between items-center pb-3 shrink-0">
+          <span className="rounded-xl border border-[var(--gold-border)] bg-[var(--gold-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--gold-solid)]">
+            Total Credits:{" "}
+            <span className="font-mono font-bold">{totalCredits}</span>
           </span>
           <button
+            type="button"
             onClick={handleCloseFullscreen}
-            title="Exit Fullscreen"
-            className="flex items-center cursor-pointer gap-1 bg-white/10 hover:bg-white/20 text-white text-xs font-medium px-3 py-1.5 rounded-lg transition-all border border-white/20">
-            <IoClose size={20} />
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] cursor-pointer"
+          >
+            <IoClose size={18} />
             Close
           </button>
         </div>
       )}
-      {courses.length == 0 && (
-        <div className="mx-2 mb-2 flex items-start gap-3 bg-red-100 border border-red-300 text-red-900 rounded-xl px-4 py-3">
-          <span className="text-red-500 mt-0.5">
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round">
-              <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
-              <line x1="12" y1="9" x2="12" y2="13" />
-              <line x1="12" y1="17" x2="12.01" y2="17" />
-            </svg>
-          </span>
-          <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold mb-0.5">
-              No Courses Selected Please Select !!
-            </p>
-          </div>
+
+      {courses.length === 0 && (
+        <div className="rounded-xl border border-rose-500/25 bg-rose-500/10 px-4 py-3 text-xs font-semibold text-rose-500">
+          No courses selected yet. Click &quot;Add Courses&quot; to build your
+          schedule.
         </div>
       )}
+
       {conflicts.length > 0 && (
-        <div className="mx-2 mb-2 flex items-start gap-3 bg-red-100 border border-red-300 text-red-900 rounded-xl px-4 py-3">
-          <span className="text-red-500 mt-0.5">
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round">
-              <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
-              <line x1="12" y1="9" x2="12" y2="13" />
-              <line x1="12" y1="17" x2="12.01" y2="17" />
-            </svg>
-          </span>
-          <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold mb-0.5">
-              Slot Conflicts Detected (Color Red)
-            </p>
-            <p className="text-xs leading-relaxed">
-              {conflicts.map(([slot, events], i) => (
-                <span key={slot}>
-                  {i > 0 && <span className="mx-1 opacity-40">·</span>}
-                  <strong>{slot}</strong>
-                  {": "}
-                  {events.map((e) => `${e.courseCode} (${e.type})`).join(" ↔ ")}
-                </span>
-              ))}
-            </p>
-          </div>
+        <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-rose-400">
+          <p className="text-xs font-bold mb-0.5">
+            Slot Conflicts Detected (Highlighted in Red)
+          </p>
+          <p className="text-xs leading-relaxed">
+            {conflicts.map(([slot, events], i) => (
+              <span key={slot}>
+                {i > 0 && <span className="mx-1 opacity-40">·</span>}
+                <strong>{slot}</strong>:{" "}
+                {events.map((e) => `${e.courseCode} (${e.type})`).join(" ↔ ")}
+              </span>
+            ))}
+          </p>
         </div>
       )}
 
       <div
         ref={printRef}
-        className={isFullscreen ? "flex-1 overflow-auto w-auto" : ""}
-        id="timetable">
-        <div className="timetable border border-gray-400 rounded-2xl overflow-hidden">
+        className={isFullscreen ? "flex-1 overflow-auto w-full" : ""}
+        id="timetable"
+      >
+        <div className="surface-card overflow-hidden">
           <div className="flex overflow-x-auto">
-            <div className="shrink-0 w-16 border-r border-gray-200 timetable sticky left-0 bg-[var(--bg-secondary)] z-20">
-              <div className="h-11 border-b border-gray-200 bg-[var(--bg-secondary)]" />
-              <div className="relative " style={{ height: totalHeight }}>
+            {/* Time Column */}
+            <div className="shrink-0 w-16 border-r border-[var(--border-subtle)] sticky left-0 bg-[var(--bg-surface)] z-20">
+              <div className="h-11 border-b border-[var(--border-subtle)]" />
+              <div className="relative" style={{ height: totalHeight }}>
                 {SLOT_ROWS.map((row) => (
                   <div
                     key={row.Slot}
                     className="absolute right-2 flex items-center"
-                    style={{ top: topFor(row.Slot) - 8 }}>
-                    <span className="text-[11px] timetable font-medium whitespace-nowrap m-2 mt-5">
+                    style={{ top: topFor(row.Slot) - 8 }}
+                  >
+                    <span className="font-mono text-[10px] font-medium text-[var(--text-muted)] whitespace-nowrap mt-5">
                       {row.Slot.split("-")[0].trim()}
                     </span>
                   </div>
                 ))}
                 {SLOT_ROWS.map((row) => (
                   <div
-                    key={row.Slot}
-                    className="absolute left-0 right-0 border-b border-gray-100"
+                    key={`line-${row.Slot}`}
+                    className="absolute left-0 right-0 border-b border-[var(--border-subtle)]/60"
                     style={{ top: topFor(row.Slot) }}
                   />
                 ))}
               </div>
             </div>
 
+            {/* Day Columns */}
             <div className="flex flex-1 min-w-[750px]">
               {DAY_KEYS.map((dayKey) => (
                 <div
                   key={dayKey}
-                  className="flex-1 border-r border-gray-200 last:border-r-0">
-                  <div className="h-11 flex flex-col items-center justify-center border-b border-gray-200">
-                    <span className="text-base font-semibold timetable uppercase tracking-widest">
+                  className="flex-1 border-r border-[var(--border-subtle)] last:border-r-0"
+                >
+                  <div className="h-11 flex items-center justify-center border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40">
+                    <span className="text-xs font-bold uppercase tracking-widest text-[var(--text-primary)]">
                       {DAY_LABELS[dayKey]}
                     </span>
                   </div>
                   <div
-                    className="relative timetable"
-                    style={{ height: totalHeight + 10 }}>
+                    className="relative bg-[var(--bg-surface)]"
+                    style={{ height: totalHeight + 10 }}
+                  >
                     {SLOT_ROWS.map((row) => (
                       <div
                         key={row.Slot}
                         style={{ top: topFor(row.Slot) }}
-                        className="absolute left-0 right-0 border-b border-gray-100"
+                        className="absolute left-0 right-0 border-b border-[var(--border-subtle)]/60"
                       />
                     ))}
                     {SLOT_ROWS.map((row) => {
                       const slotCode = row[dayKey];
                       const events = slotMap.get(slotCode);
                       if (!events?.length) return null;
-                      if (events.length > 1) events[0].color = "red";
-                      const event = events[0];
+                      const cardEvent =
+                        events.length > 1
+                          ? { ...events[0], color: "red" as EventColor }
+                          : events[0];
                       return (
                         <EventCard
                           key={row.Slot}
-                          event={event}
+                          event={cardEvent}
                           slotTime={row.Slot}
                           topPx={topFor(row.Slot)}
                           heightPx={heightFor(row.Slot)}
@@ -510,21 +465,24 @@ const TimeTableGenerator: React.FC<TimeTableProp> = ({
           </div>
         </div>
       </div>
+
       {isFullscreen && (
-        <div className="flex justify-around px-4 py-3 shrink-0 border-t border-white/10 ">
+        <div className="flex justify-center gap-4 pt-3 shrink-0 border-t border-[var(--border-subtle)]">
           <button
+            type="button"
             onClick={downloadPNG}
-            title="Download as PDF"
-            className="flex items-center gap-2 cursor-pointer bg-white text-black text-sm font-semibold px-5 py-2 rounded-xl transition-all hover:bg-gray-100 shadow-lg">
-            <FaDownload size={20} />
-            Download as PNG
+            className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-5 py-2.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--gold-border)] cursor-pointer"
+          >
+            <FaDownload size={14} />
+            Download PNG
           </button>
           <button
+            type="button"
             onClick={downloadPDF}
-            title="Download as PDF"
-            className="flex items-center gap-2 cursor-pointer bg-white text-black text-sm font-semibold px-5 py-2 rounded-xl transition-all hover:bg-gray-100 shadow-lg">
-            <FaDownload size={20} />
-            Download as PDF
+            className="gold-btn inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-semibold cursor-pointer"
+          >
+            <FaDownload size={14} />
+            Download PDF
           </button>
         </div>
       )}

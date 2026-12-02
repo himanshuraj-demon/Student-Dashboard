@@ -1,13 +1,15 @@
+"use client";
+
 import React from "react";
 import { instituteRequirements } from "../../../constants/courses";
 
 const COLORS = [
-  "#6366f1",
-  "#f59e0b",
-  "#10b981",
+  "#dfb654",
   "#3b82f6",
-  "#ec4899",
+  "#10b981",
+  "#f59e0b",
   "#8b5cf6",
+  "#06b6d4",
 ];
 
 type RowProps = {
@@ -18,17 +20,21 @@ type RowProps = {
 
 function Row({ label, value, colorDot }: RowProps) {
   return (
-    <li className="flex items-center justify-between px-3 py-2 rounded-lg bg-gray-50 hover:bg-gray-300">
-      <div className="flex items-center gap-2">
+    <li className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/50 px-3.5 py-2.5">
+      <div className="flex items-center gap-2.5 min-w-0">
         {colorDot !== undefined && (
           <span
-            className="inline-block w-3 h-3 rounded-full shrink-0"
+            className="inline-block w-2.5 h-2.5 rounded-full shrink-0"
             style={{ backgroundColor: colorDot }}
           />
         )}
-        <span className="text-sm font-medium text-gray-700">{label}</span>
+        <span className="text-xs sm:text-sm font-medium text-[var(--text-primary)]">
+          {label}
+        </span>
       </div>
-      <span className="text-sm font-semibold text-gray-900">{value}</span>
+      <span className="font-mono text-xs sm:text-sm font-semibold text-[var(--gold-solid)] shrink-0">
+        {value}
+      </span>
     </li>
   );
 }
@@ -41,8 +47,8 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <div className="mb-6">
-      <h2 className="text-base font-semibold text-gray-500 uppercase tracking-wide mb-2 px-1">
+    <div className="surface-card p-5">
+      <h2 className="text-xs font-bold text-[var(--text-muted)] uppercase tracking-widest mb-3">
         {title}
       </h2>
       <ul className="flex flex-col gap-2">{children}</ul>
@@ -54,120 +60,107 @@ export default function InstituteRequirements() {
   const r = instituteRequirements;
 
   return (
-    <div className="p-4 max-w-2xl mx-auto">
-      <h1 className="text-xl md:text-2xl font-semibold mb-6 text-center">
+    <div className="space-y-4">
+      <h2 className="text-lg sm:text-xl font-bold text-center text-[var(--text-primary)]">
         Institute Mandatory Courses
-      </h1>
+      </h2>
 
-      {/* HSS Basket */}
-      <Section title="HSS Basket">
-        {r.hssBasket.mandatoryCourses.map((c, i) => (
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <Section title="HSS Basket">
+          {r.hssBasket.mandatoryCourses.map((c, i) => (
+            <Row
+              key={c.code}
+              colorDot={COLORS[i % COLORS.length]}
+              label={`${c.code} — ${c.title}`}
+              value={`${c.credits} cr`}
+            />
+          ))}
           <Row
-            key={c.code}
-            colorDot={COLORS[i]}
-            label={`${c.code} — ${c.title}`}
-            value={`${c.credits} credits`}
+            label="Elective Credits"
+            value={`${r.hssBasket.electiveCredits} cr`}
           />
-        ))}
-        <Row
-          label="Elective Credits"
-          value={`${r.hssBasket.electiveCredits} credits`}
-        />
-        <Row
-          label="General Education Credits"
-          value={`${r.hssBasket.generalEducationCredits} credits`}
-        />
-        <Row
-          label="Total Credits"
-          value={`${r.hssBasket.totalCredits} credits`}
-        />
-      </Section>
-
-      {/* Science Basket */}
-      <Section title="Science Basket">
-        <Row
-          label="Basket Credits"
-          value={`${r.scienceBasket.basketCredits} credits`}
-        />
-        <Row
-          label="Basic Science Elective Credits"
-          value={`${r.scienceBasket.basicScienceElectiveCredits} credits`}
-        />
-        <li className="flex items-start justify-between px-3 py-2 rounded-lg bg-gray-50 hover:bg-gray-300">
-          <span className="text-sm font-medium text-gray-700">
-            Allowed Areas
-          </span>
-          <span className="text-sm font-semibold text-gray-900 text-right max-w-xs">
-            {r.scienceBasket.allowedAreas.join(", ")}
-          </span>
-        </li>
-      </Section>
-
-      {/* Math Basket */}
-      <Section title="Math Basket">
-        {r.mathBasket.mandatoryCourses.map((c, i) => (
           <Row
-            key={c.code}
-            colorDot={COLORS[i]}
-            label={`${c.code} — ${c.title}`}
-            value={`${c.credits} credits`}
+            label="General Education Credits"
+            value={`${r.hssBasket.generalEducationCredits} cr`}
           />
-        ))}
-        <Row
-          label="Additional Basket Credits"
-          value={`${r.mathBasket.basketCredits} credits`}
-        />
-      </Section>
-
-      {/* Materials Basket */}
-      <Section title="Materials Basket (Choose One)">
-        {r.materialsBasket.options.map((c, i) => (
           <Row
-            key={c.code}
-            colorDot={COLORS[i]}
-            label={`${c.code} — ${c.title}`}
-            value={`${c.credits} credits`}
+            label="Total Credits"
+            value={`${r.hssBasket.totalCredits} cr`}
           />
-        ))}
-        <Row
-          label="Total Credits Required"
-          value={`${r.materialsBasket.totalCredits} credits`}
-        />
-      </Section>
+        </Section>
 
-      {/* Open Project */}
-      <Section title="Open Project">
-        <Row
-          label={`Course: ${r.openProject.courseCode}`}
-          value={`${r.openProject.mandatoryCredits} credits`}
-        />
-      </Section>
+        <Section title="Math Basket">
+          {r.mathBasket.mandatoryCourses.map((c, i) => (
+            <Row
+              key={c.code}
+              colorDot={COLORS[i % COLORS.length]}
+              label={`${c.code} — ${c.title}`}
+              value={`${c.credits} cr`}
+            />
+          ))}
+          <Row
+            label="Additional Basket Credits"
+            value={`${r.mathBasket.basketCredits} cr`}
+          />
+        </Section>
 
-      {/* Open Electives */}
-      <Section title="Open Electives">
-        <Row
-          label="Admitted 2022–2024"
-          value={`${r.openElectives.admitted_2022_to_2024} credits`}
-        />
-        <Row
-          label="Admitted 2025 onwards"
-          value={`${r.openElectives.admitted_2025_onwards} credits`}
-        />
-      </Section>
+        <Section title="Science Basket">
+          <Row
+            label="Basket Credits"
+            value={`${r.scienceBasket.basketCredits} cr`}
+          />
+          <Row
+            label="Basic Science Elective Credits"
+            value={`${r.scienceBasket.basicScienceElectiveCredits} cr`}
+          />
+          <Row
+            label="Allowed Areas"
+            value={r.scienceBasket.allowedAreas.join(", ")}
+          />
+        </Section>
 
-      {/* Physical Education */}
-      <Section title="Physical Education">
-        <Row
-          label="Mandatory Semesters"
-          value={r.physicalEducation.mandatorySemesters}
-        />
-        <Row label="Credits" value={r.physicalEducation.credits} />
-      </Section>
+        <Section title="Materials Basket (Choose One)">
+          {r.materialsBasket.options.map((c, i) => (
+            <Row
+              key={c.code}
+              colorDot={COLORS[i % COLORS.length]}
+              label={`${c.code} — ${c.title}`}
+              value={`${c.credits} cr`}
+            />
+          ))}
+          <Row
+            label="Total Credits Required"
+            value={`${r.materialsBasket.totalCredits} cr`}
+          />
+        </Section>
 
-      {/* Graduation Credits */}
-      <Section title="Graduation Credits">
-        <Row label="Required Range" value={r.graduationCredits.range} />
-      </Section>
+        <Section title="Open Project & Electives">
+          <Row
+            label={`Open Project (${r.openProject.courseCode})`}
+            value={`${r.openProject.mandatoryCredits} cr`}
+          />
+          <Row
+            label="Open Electives (2022–2024)"
+            value={`${r.openElectives.admitted_2022_to_2024} cr`}
+          />
+          <Row
+            label="Open Electives (2025+)"
+            value={`${r.openElectives.admitted_2025_onwards} cr`}
+          />
+        </Section>
+
+        <Section title="Physical Education & Graduation">
+          <Row
+            label="Mandatory Semesters"
+            value={r.physicalEducation.mandatorySemesters}
+          />
+          <Row label="PE Credits" value={r.physicalEducation.credits} />
+          <Row
+            label="Graduation Credit Range"
+            value={r.graduationCredits.range}
+          />
+        </Section>
+      </div>
     </div>
   );
 }
