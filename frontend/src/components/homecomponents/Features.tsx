@@ -8,8 +8,6 @@ import {
   BookOpen,
   PieChart,
   Compass,
-  NotebookPen,
-  CalendarDays,
   Code2,
   Check,
   Sparkles,
@@ -47,24 +45,6 @@ const MODULES = [
     title: "Semester Planner",
     desc: "Explore 8-semester roadmaps and verified senior feedback.",
     href: "/planner",
-  },
-  {
-    Icon: NotebookPen,
-    title: "Notes & To-Dos",
-    desc: "Cloud-synced color notes, priority tasks, and deadlines.",
-    href: "/work",
-  },
-  {
-    Icon: CalendarDays,
-    title: "Academic Calendar",
-    desc: "Interactive term calendar for registration, exams, and recesses.",
-    href: "/calender",
-  },
-  {
-    Icon: Code2,
-    title: "Competitive Tracker",
-    desc: "Track GitHub, Codeforces, LeetCode, and upcoming coding contests.",
-    href: "/competitive",
   },
 ];
 

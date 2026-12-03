@@ -68,18 +68,6 @@ const MENUS: { id: MenuId; label: string; items: MenuItem[] }[] = [
         href: "/planner",
         Icon: Compass,
       },
-      {
-        title: "Notes & To-Dos",
-        desc: "Cloud-synced study notes, tasks, and AI assistant.",
-        href: "/work",
-        Icon: NotebookPen,
-      },
-      {
-        title: "Competitive Tracker",
-        desc: "Live GitHub, Codeforces, LeetCode stats and upcoming battles.",
-        href: "/competitive",
-        Icon: Code2,
-      },
     ],
   },
   {

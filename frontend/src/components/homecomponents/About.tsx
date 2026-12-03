@@ -76,62 +76,6 @@ const TABS: {
       { left: "15:30 – 16:50", middle: "HS 214 · Psychology", right: "Slot K1" },
     ],
   },
-  {
-    id: "notes",
-    label: "Notes & Tasks",
-    points: [
-      {
-        title: "Themed Study Notes",
-        desc: "Create, edit, and search clean color-coded notes synced to MongoDB.",
-        href: "/work",
-      },
-      {
-        title: "Priority Task Manager",
-        desc: "Pin critical assignments, filter by category tag, and spot overdue deadlines.",
-        href: "/work",
-      },
-      {
-        title: "Integrated AI Assistant",
-        desc: "Open the AI sidebar right beside your notes for quick explanations and planning.",
-        href: "/work",
-      },
-    ],
-    previewTitle: "Productivity Queue",
-    previewRows: [
-      { left: "Pinned", middle: "OS Lab 3 · Virtual Memory", right: "Coding" },
-      { left: "Active", middle: "ML Paper Summary Notes", right: "Study" },
-      { left: "Active", middle: "Register for Codeforces Div 2", right: "Coding" },
-      { left: "Done", middle: "Submit HSS Essay Draft", right: "Study" },
-    ],
-  },
-  {
-    id: "coding",
-    label: "Coding & Contests",
-    points: [
-      {
-        title: "Unified Coding Profile",
-        desc: "Pull live stats from GitHub, Codeforces, and LeetCode in one place.",
-        href: "/competitive",
-      },
-      {
-        title: "Upcoming Contests Feed",
-        desc: "Never miss Codeforces, AtCoder, or CodeChef rounds with direct registration links.",
-        href: "/competitive",
-      },
-      {
-        title: "Academic Calendar Sync",
-        desc: "Balance contest prep around mid-sem and end-sem examination windows.",
-        href: "/calender",
-      },
-    ],
-    previewTitle: "Competitive Snapshot",
-    previewRows: [
-      { left: "Codeforces", middle: "Rating 1542 · Max 1601", right: "Specialist" },
-      { left: "LeetCode", middle: "Easy 140 · Med 160 · Hard 40", right: "340 Solved" },
-      { left: "GitHub", middle: "Public Repositories", right: "28 Repos" },
-      { left: "Next Battle", middle: "Codeforces Round #998", right: "Today 20:05" },
-    ],
-  },
 ];
 
 const STATS = [

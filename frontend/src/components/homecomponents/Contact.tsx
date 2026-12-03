@@ -167,10 +167,10 @@ const Contact = () => {
                 your semester smoother.
               </p>
               <a
-                href="mailto:hello@smartos.app"
+                href="mailto:himanshu.raj@iitgn.ac.in"
                 className="mt-6 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--gold-solid)] hover:underline"
               >
-                hello@smartos.app <ArrowUpRight size={14} />
+                himanshu.raj@iitgn.ac.in <ArrowUpRight size={14} />
               </a>
             </div>
 
