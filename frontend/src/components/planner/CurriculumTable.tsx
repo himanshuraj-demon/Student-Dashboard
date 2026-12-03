@@ -37,7 +37,7 @@ const CATEGORY_STYLES: Record<
   },
   default: {
     bg: "bg-[var(--bg-elevated)] border border-[var(--border-subtle)]",
-    text: "text-[var(--text-secondary)]",
+    text: "text-[var(--gold-solid)]",
     dot: "bg-[var(--text-muted)]",
   },
 };
@@ -181,12 +181,12 @@ function MobileCards({ curriculum }: { curriculum: Semester[] }) {
                 <span className="text-xs font-bold text-[var(--text-muted)] uppercase tracking-widest">
                   Semester
                 </span>
-                <span className="font-mono text-lg font-bold text-[var(--text-primary)]">
+                <span className="font-mono text-xs font-bold text-[var(--text-primary)]">
                   {sem.semester}
                 </span>
               </div>
               <div className="flex items-center gap-1 rounded-full border border-[var(--gold-border)] bg-[var(--gold-soft)] text-[var(--gold-solid)] px-3 py-0.5">
-                <span className="font-mono text-xs font-bold">
+                <span className="font-mono text-[9px] font-bold">
                   {sem.credits}
                 </span>
                 <span className="text-[10px] font-semibold">cr</span>
@@ -205,7 +205,7 @@ function MobileCards({ curriculum }: { curriculum: Semester[] }) {
                       className={`mt-1 w-2 h-2 rounded-full shrink-0 ${style.dot}`}
                     />
                     <div className="flex-1 min-w-0">
-                      <div className={`text-xs font-mono font-bold ${style.text}`}>
+                      <div className={`text-[9px] font-mono font-bold ${style.text}`}>
                         {course.code}
                       </div>
                       <div className="text-xs font-medium text-[var(--text-primary)] mt-0.5 leading-snug">

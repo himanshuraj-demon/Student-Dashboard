@@ -73,9 +73,9 @@ const COLOR_STYLES: Record<
     title: "text-[var(--text-primary)]",
   },
   red: {
-    card: "bg-rose-500/20 border border-rose-500/50",
-    time: "text-rose-400",
-    title: "text-rose-200",
+    card: "bg-red-300 border border-rose-500/50",
+    time: "text-red-500",
+    title: "text-red-600",
   },
 };
 
@@ -369,7 +369,7 @@ const TimeTableGenerator: React.FC<TimeTableProp> = ({
       )}
 
       {conflicts.length > 0 && (
-        <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-rose-400">
+        <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-red-600">
           <p className="text-xs font-bold mb-0.5">
             Slot Conflicts Detected (Highlighted in Red)
           </p>

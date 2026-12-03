@@ -32,7 +32,7 @@ function Row({ label, value, colorDot }: RowProps) {
           {label}
         </span>
       </div>
-      <span className="font-mono text-xs sm:text-sm font-semibold text-[var(--gold-solid)] shrink-0">
+      <span className="font-mono text-[8px] sm:text-sm font-semibold text-[var(--gold-solid)] shrink-0">
         {value}
       </span>
     </li>

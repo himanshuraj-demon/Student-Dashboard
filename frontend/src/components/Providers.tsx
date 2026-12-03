@@ -8,7 +8,7 @@ import ThemeProvider from "../context/ThemeContext";
 
 const GOOGLE_CLIENT_ID =
   process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ||
-  "885526376921-cv7sdpvjk6qmpsalcb0idpihh1lrcpq8.apps.googleusercontent.com";
+  "885526376921-cv7sdpvjk6qmpsalcb0idpihh1lr8.apps.googleusercontent.com";
 
 export default function Providers({ children }: { children: ReactNode }) {
   return (

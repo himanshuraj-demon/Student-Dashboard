@@ -126,18 +126,6 @@ export default function MobileNav() {
                   </Link>
                 );
               })}
-              <Link
-                href="/profile"
-                onClick={() => setOpen(false)}
-                className={`flex items-center gap-2.5 rounded-xl p-2.5 text-xs font-medium transition-colors ${
-                  pathname === "/profile"
-                    ? "bg-[var(--gold-soft)] text-[var(--text-primary)] border border-[var(--gold-border)]"
-                    : "text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]"
-                }`}
-              >
-                <UserIcon size={18} />
-                <span>Profile</span>
-              </Link>
             </div>
           </div>
         </>

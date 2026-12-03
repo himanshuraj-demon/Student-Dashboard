@@ -384,7 +384,7 @@ export default function SemesterPanel({
           </div>
 
           <textarea
-            className="w-full h-36 text-xs font-mono rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5 resize-none focus:outline-none focus:border-[var(--gold-border)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+            className="w-full h-36 text-xs font-mono rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5 resize-none focus:outline-none focus:border-[var(--gold-border)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] placeholder:text-[9px]"
             placeholder={
               "2025-2026 Semester I  ES 101  Engineering Graphics  3  B-\n2025-2026 Semester I  MA 103  Calculus of Single Variable  4  A\n2025-2026 Semester I  HS 191  Introduction to Writing I  2  A-"
             }

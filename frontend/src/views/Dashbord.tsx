@@ -129,8 +129,7 @@ export default function Dashboard() {
                 </span>
               </h1>
               <p className="mt-1 text-xs sm:text-sm text-[var(--text-secondary)]">
-                Monitor your degree requirements, credits, and daily tasks in
-                one clean view.
+                Monitor your degree requirements, credits, and daily tasks.
               </p>
             </div>
 

@@ -14,7 +14,7 @@ const Timetable = () => {
 
   return (
     <div className="min-h-[calc(100dvh-4rem)] w-full bg-[var(--bg-canvas)] p-2">
-      <div className="mx-auto max-w-6xl space-y-5 p-1">
+      <div className="mx-auto max-w-7xl space-y-5 p-1">
         <div className="surface-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
             <h1 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)] flex items-center gap-2.5">

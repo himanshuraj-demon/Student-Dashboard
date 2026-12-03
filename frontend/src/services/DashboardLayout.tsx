@@ -8,7 +8,7 @@ import { ThemeToggle } from "../context/ThemeToggle";
 import { useAuth } from "../hooks/useAuth";
 import AiSidebar from "../components/helpers/AiSidebar";
 import { Sparkles, ChevronRight, GraduationCap } from "lucide-react";
-
+import Image from "next/image";
 const AiDrawerContext = createContext<{
   isAiOpen: boolean;
   setAiOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -58,15 +58,16 @@ export default function DashboardLayout({
         <div className="flex flex-1 flex-col min-w-0 pb-16 md:pb-0">
           <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/85 px-4 backdrop-blur-xl md:px-6">
             <div className="flex items-center gap-2 min-w-0">
-              <div className="flex items-center gap-1.5 text-xs sm:text-sm min-w-0">
-                <span className="hidden sm:inline text-[var(--text-muted)]">
-                  SmartOS
+              <div className="flex justify-center items-center gap-1.5 text-xs sm:text-sm min-w-0">
+                <Image src={"/iconimage.svg"} alt="logo" height={40} width={40}/>
+                <span className="text-xl font-bold tracking-tight text-[var(--text-primary)] leading-none">
+                  Smart<span className="gold-text">OS</span>
                 </span>
                 <ChevronRight
                   size={14}
                   className="hidden sm:inline text-[var(--text-muted)]"
                 />
-                <span className="font-semibold text-[var(--text-primary)] text-sm truncate">
+                <span className="hidden sm:inline font-semibold text-[var(--text-primary)] text-sm truncate">
                   {pageTitle}
                 </span>
               </div>
