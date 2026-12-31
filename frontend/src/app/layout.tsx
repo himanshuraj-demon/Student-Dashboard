@@ -77,6 +77,7 @@ export default function RootLayout({
       suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <meta name="google-site-verification" content="uWUBdoW2g2--PXTa1KLJmSoplZpqsy2P7h0SnH2-9S8" />
       </head>
       <body className="min-h-dvh bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased">
         <Providers>{children}</Providers>
