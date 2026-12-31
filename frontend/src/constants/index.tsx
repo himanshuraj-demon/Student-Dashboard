@@ -43,10 +43,16 @@ const links = [
     icon: <Compass size={18} strokeWidth={1.85} />,
   },
   {
-    name: "Details",
+    name: "Curriculum",
     key: 6,
-    path: "/details",
+    path: "/curriculum",
     icon: <ListChecks size={18} strokeWidth={1.85} />,
+  },
+  {
+    name: "Details",
+    key: 7,
+    path: "/details",
+    icon: <NotebookPen size={18} strokeWidth={1.85} />,
   },
   {
     name: "Calender",
