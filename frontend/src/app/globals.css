@@ -60,18 +60,18 @@
   color-scheme: dark;
 
   /* Refined Neutral Charcoal Dark Theme */
-  --bg-canvas: #0c0c0e;
-  --bg-surface: #151518;
-  --bg-elevated: #1c1c20;
+  --bg-canvas: #0e0e10;
+  --bg-surface: #18181b;
+  --bg-elevated: #202024;
   --bg-sidebar: #101012;
   --bg-muted: #18181b;
 
-  --border-subtle: #252529;
-  --border-strong: #36363d;
+  --border-subtle: #29292e;
+  --border-strong: #3c3c43;
 
   --text-primary: #f4f4f5;
   --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
+  --text-muted: #85858f;
 
   /* Subtle Champagne Gold Accent */
   --gold-start: #c89b3c;
