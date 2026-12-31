@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { links } from "../../../constants";
+import { links } from "../../constants";
 import { useState, useEffect } from "react";
 import { Plus, User as UserIcon } from "lucide-react";
 import { ThemeToggle } from "../../context/ThemeToggle";

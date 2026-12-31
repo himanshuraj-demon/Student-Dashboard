@@ -1,7 +1,7 @@
 "use client";
 
-import type { Branch, Course, CourseBasket } from "../../../constants/types";
-import { CourseRow } from "../../../constants/functions";
+import type { Branch, Course, CourseBasket } from "../../types/course";
+import { CourseRow } from "../../constants/functions";
 import { Search, ChevronDown, X } from "lucide-react";
 
 interface BranchPanelProps {

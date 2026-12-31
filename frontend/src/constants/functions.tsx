@@ -1,5 +1,5 @@
-import type { Course, CourseType } from "./types";
-import { CATEGORY_COLORS } from "./types";
+import type { Course, CourseType } from "../types/course";
+import { CATEGORY_COLORS } from "../types/course";
 import { type JSX } from "react/jsx-runtime";
 
 export function CourseRow({

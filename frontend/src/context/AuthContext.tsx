@@ -1,6 +1,5 @@
 import { createContext } from "react";
-import {type Note,type Todo } from "../../constants/types";
-import {type Feedback } from "../../constants/feedbacktypes";
+import {type Note,type Todo } from "../types/course";
 
 export interface User {
   _id: string;
@@ -40,8 +39,6 @@ interface AuthContextType {
   checkAuth: () => Promise<void>;
   yourCourses: string[];
   setYourCourses: React.Dispatch<React.SetStateAction<string[]>>;
-  feedbacks: Feedback[];
-  setFeedbacks: React.Dispatch<React.SetStateAction<Feedback[]>>;
 }
 
 export const AuthContext =

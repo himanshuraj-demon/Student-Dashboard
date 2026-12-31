@@ -1,8 +1,8 @@
 "use client";
 
 import { memo } from "react";
-import Navbar from "../components/helpers/Navbar";
-import MobileNav from "../components/helpers/MobileNav";
+import Navbar from "./Navbar";
+import MobileNav from "./MobileNav";
 
 const Nav = () => {
   return (

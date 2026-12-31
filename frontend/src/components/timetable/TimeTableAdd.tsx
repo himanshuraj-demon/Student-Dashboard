@@ -2,8 +2,8 @@
 
 import React, { useState, useMemo } from "react";
 import { TimeTableRows } from "./TimeTableRows";
-import { type CourseEntry } from "../../../constants/timetabletypes";
-import { COURSES } from "../../../constants/timetabledata";
+import { type CourseEntry } from "../../types/timetable";
+import { COURSES } from "../../constants/timetabledata";
 import { Search, X } from "lucide-react";
 
 type TimeTableProp = {

@@ -3,8 +3,8 @@
 import { type ReactNode } from "react";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { Toaster } from "react-hot-toast";
-import { AuthProvider } from "../context/AuthProvider";
-import ThemeProvider from "../context/ThemeContext";
+import { AuthProvider } from "../../context/AuthProvider";
+import ThemeProvider from "../../context/ThemeContext";
 
 const GOOGLE_CLIENT_ID =
   process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ||

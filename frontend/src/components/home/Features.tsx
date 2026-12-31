@@ -43,7 +43,7 @@ const MODULES = [
   {
     Icon: Compass,
     title: "Semester Planner",
-    desc: "Explore 8-semester roadmaps and verified senior feedback.",
+    desc: "Explore cohort-wise 8-semester roadmaps across all BTech branches.",
     href: "/planner",
   },
 ];

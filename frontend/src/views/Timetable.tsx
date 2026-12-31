@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTitle } from "../hooks/useTitle";
 import TimeTableAdd from "../components/timetable/TimeTableAdd";
 import TimeTableGenerator from "../components/timetable/TimeTableGenerator";
-import { type CourseEntry } from "../../constants/timetabletypes";
+import { type CourseEntry } from "../types/timetable";
 import { CalendarClock } from "lucide-react";
 
 const Timetable = () => {

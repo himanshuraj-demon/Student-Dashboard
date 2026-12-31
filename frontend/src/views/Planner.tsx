@@ -7,8 +7,7 @@ import {
   CURRICULUM_COHORTS,
   CURRICULUM_PLANS,
   type CurriculumCohortKey,
-} from "../../constants/semesterplan";
-import CommunityFeedback from "../components/planner/CommunityFeedback";
+} from "../constants/semesterplan";
 import { useAuth } from "../hooks/useAuth";
 import {
   ExternalLink,
@@ -163,8 +162,6 @@ const Planner = () => {
         </div>
 
         <CurriculumTable curriculum={activeCurriculum} />
-
-        {/* {user && <CommunityFeedback currentUser={user} />} */}
       </div>
     </div>
   );

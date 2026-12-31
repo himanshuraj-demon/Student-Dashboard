@@ -3,7 +3,7 @@
 import { useEffect, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "../hooks/useAuth";
-import FullScreenLoader from "../components/helpers/FullScreenLoader";
+import FullScreenLoader from "../components/layout/FullScreenLoader";
 
 const ProtectedRoute = ({ children }: { children?: ReactNode }) => {
   const { user, loading } = useAuth();

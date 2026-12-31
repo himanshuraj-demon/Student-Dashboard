@@ -1,11 +1,11 @@
 "use client";
 
-import Nav from "../components/homecomponents/Nav";
-import Hero from "../components/homecomponents/Hero";
-import Features from "../components/homecomponents/Features";
-import About from "../components/homecomponents/About";
-import Contact from "../components/homecomponents/Contact";
-import Footer from "../components/homecomponents/Footer";
+import Nav from "../components/home/Nav";
+import Hero from "../components/home/Hero";
+import Features from "../components/home/Features";
+import About from "../components/home/About";
+import Contact from "../components/home/Contact";
+import Footer from "../components/home/Footer";
 
 const Home = () => {
   return (

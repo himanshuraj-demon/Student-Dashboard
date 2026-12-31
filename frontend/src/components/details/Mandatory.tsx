@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { instituteRequirements } from "../../../constants/courses";
+import { instituteRequirements } from "../../constants/courses";
 
 const COLORS = [
   "#dfb654",

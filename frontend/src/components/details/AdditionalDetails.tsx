@@ -12,7 +12,7 @@ import {
   CheckCircle2,
   Info,
 } from "lucide-react";
-import { data } from "../../../constants/courses";
+import { data } from "../../constants/courses";
 
 type Tab = "honours" | "minor";
 type Cohort = "2022" | "other";

@@ -8,7 +8,7 @@ import {
   type EventColor,
   type ResolvedEvent,
   type EventCardProps,
-} from "../../../constants/timetabletypes";
+} from "../../types/timetable";
 import { SlSizeFullscreen } from "react-icons/sl";
 import { FaPlus, FaDownload } from "react-icons/fa";
 import { IoClose } from "react-icons/io5";

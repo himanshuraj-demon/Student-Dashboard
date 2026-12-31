@@ -2,14 +2,14 @@
 
 import { useState, useMemo, useEffect } from "react";
 import { useTitle } from "../hooks/useTitle";
-import MinorPanel from "../components/cources/MinorPanel";
+import MinorPanel from "../components/courses/MinorPanel";
 import {
   MINORS,
   MINOR_COURSES,
   MINOR_ADVISORY_PDF,
   MINOR_GENERAL_RULES,
   type Minor,
-} from "../../constants/minors";
+} from "../constants/minors";
 import { useAuth } from "../hooks/useAuth";
 import { Search, ExternalLink, Download, Info } from "lucide-react";
 

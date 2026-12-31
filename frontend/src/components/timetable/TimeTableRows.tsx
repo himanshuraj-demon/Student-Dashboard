@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Check } from "lucide-react";
-import { type CourseEntry } from "../../../constants/timetabletypes";
+import { type CourseEntry } from "../../types/timetable";
 
 type TimeTableProp = {
   course: CourseEntry;

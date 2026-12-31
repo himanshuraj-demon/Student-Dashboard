@@ -5,9 +5,9 @@ import {
   branches,
   courseMasterList,
   scienceandmathbascket,
-} from "../../../constants/courses";
+} from "../../constants/courses";
 import { useAuth } from "../../hooks/useAuth";
-import type { Course, CourseBasket, Branch } from "../../../constants/types";
+import type { Course, CourseBasket, Branch } from "../../types/course";
 import BranchPanel from "./BranchPanel";
 import AllCoursesPanel from "./AllCoursesPanel";
 import { Search } from "lucide-react";

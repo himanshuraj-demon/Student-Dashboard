@@ -1,7 +1,7 @@
 "use client";
 
-import type { Course } from "../../../constants/types";
-import { CourseRow } from "../../../constants/functions";
+import type { Course } from "../../types/course";
+import { CourseRow } from "../../constants/functions";
 
 interface AllCoursesPanelProps {
   remainingMandatoryCourses: Course[];

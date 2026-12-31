@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { useAuth } from "../hooks/useAuth";
-import { branches, instituteRequirements } from "../../constants/courses";
+import { branches, instituteRequirements } from "../constants/courses";
 import {
   ArrowRight,
   Award,

@@ -1,4 +1,4 @@
-import {type CourseEntry} from "./timetabletypes"
+import {type CourseEntry} from "../types/timetable"
 
 export const COURSES: CourseEntry[] = [
   {

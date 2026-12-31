@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, type JSX } from "react";
-import { courseMasterList } from "../../../constants/courses";
+import { courseMasterList } from "../../constants/courses";
 import api from "../../services/api";
 import { useAuth } from "../../hooks/useAuth";
 import { ClipboardList } from "lucide-react";

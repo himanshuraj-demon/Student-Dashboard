@@ -6,7 +6,7 @@ import {
   MINOR_COURSES,
   type Minor,
   type MinorCourse,
-} from "../../../constants/minors";
+} from "../../constants/minors";
 import { FaCheckCircle, FaLock, FaUserPlus, FaUserMinus } from "react-icons/fa";
 import {
   CheckCircle2,

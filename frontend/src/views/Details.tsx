@@ -5,7 +5,7 @@ import CreditBreakdownChart from "../components/details/CreditBreakdown";
 import SemesterTrendChart from "../components/details/Semester";
 import Mandatory from "../components/details/Mandatory";
 import CurriculumTable from "../components/planner/CurriculumTable";
-import { curriculumPathway1 } from "../../constants/semesterplan";
+import { curriculumPathway1 } from "../constants/semesterplan";
 import AdditionalDetails from "../components/details/AdditionalDetails";
 
 const Details = () => {

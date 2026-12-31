@@ -1,15 +1,15 @@
 "use client";
 
 import { useState, useMemo, useCallback, useEffect } from "react";
-import { branches, instituteRequirements } from "../../../constants/courses";
+import { branches, instituteRequirements } from "../../constants/courses";
 import { useAuth } from "../../hooks/useAuth";
-import { Semsterdetails } from "../../../constants/semesterplan";
+import { Semsterdetails } from "../../constants/semesterplan";
 import {
   MINORS,
   MINOR_COURSES,
   type Minor,
   type MinorCourse,
-} from "../../../constants/minors";
+} from "../../constants/minors";
 
 import RemainingCourses from "./RemainingCourses";
 import SemesterPanel, { type SemesterData } from "./SemesterPanel";

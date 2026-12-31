@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CALENDAR_DATA, MONTHS_MAP } from "../../constants/calender";
+import { CALENDAR_DATA, MONTHS_MAP } from "../constants/calender";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 const CATEGORIES = {
