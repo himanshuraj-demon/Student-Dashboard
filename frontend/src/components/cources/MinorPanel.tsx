@@ -8,6 +8,13 @@ import {
   type MinorCourse,
 } from "../../../constants/minors";
 import { FaCheckCircle, FaLock, FaUserPlus, FaUserMinus } from "react-icons/fa";
+import {
+  CheckCircle2,
+  FolderKanban,
+  Globe,
+  Layers,
+  AlertCircle,
+} from "lucide-react";
 
 interface MinorPanelProps {
   minorCode: string;
@@ -25,14 +32,14 @@ export default function MinorPanel({
   onRemoveMinor,
 }: MinorPanelProps) {
   const minor = useMemo(() => {
-    return MINORS.find((m: Minor) => m.code === minorCode) as Minor;
+    return (MINORS.find((m: Minor) => m.code === minorCode) ?? MINORS[0]) as Minor;
   }, [minorCode]);
 
   const courses = useMemo(() => {
-    return MINOR_COURSES.filter((c: MinorCourse) => c.minorCode === minorCode);
-  }, [minorCode]);
+    return MINOR_COURSES.filter((c: MinorCourse) => c.minorCode === minor.code);
+  }, [minor.code]);
 
-  const isActive = selectedMinor === minorCode;
+  const isActive = selectedMinor === minor.code;
 
   const completedCourses = useMemo(() => {
     if (!yourCourses) return [];
@@ -55,6 +62,13 @@ export default function MinorPanel({
     );
   }, [completedCredits, minor.requiredCredits]);
 
+  const hasRequirementsInfo = Boolean(
+    minor.requirements?.length ||
+      minor.projectRule ||
+      minor.nptelRule ||
+      minor.thematicAreas?.length,
+  );
+
   return (
     <main className="flex-1 min-w-0 flex flex-col gap-4 pb-8">
       {/* Minor Header */}
@@ -65,18 +79,28 @@ export default function MinorPanel({
               <span className="rounded-full border border-[var(--gold-border)] bg-[var(--gold-soft)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--gold-solid)]">
                 Minor Code: {minor.code}
               </span>
+              {minor.ref && (
+                <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-0.5 font-mono text-[10px] font-medium text-[var(--text-secondary)]">
+                  Ref: {minor.ref}
+                </span>
+              )}
+              {minor.applicableFrom && (
+                <span className="rounded-full border border-sky-500/25 bg-sky-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-sky-400">
+                  {minor.applicableFrom}
+                </span>
+              )}
               {isActive && (
                 <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-500">
                   Active Minor
                 </span>
               )}
             </div>
-            <h1 className="mt-2 text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
+            <h2 className="mt-2 text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
               {minor.name}
-            </h1>
+            </h2>
             <p className="mt-1 text-xs sm:text-sm text-[var(--text-secondary)]">
-              Requires completing {minor.requiredCredits} credits of courses
-              from this discipline.
+              {minor.summary ||
+                `Requires completing ${minor.requiredCredits} additional credits of courses from this discipline.`}
             </p>
           </div>
 
@@ -104,6 +128,90 @@ export default function MinorPanel({
         </div>
       </div>
 
+      {/* Requirements & Eligibility Details */}
+      {hasRequirementsInfo && (
+        <div className="surface-card p-5 space-y-4">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <h3 className="text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">
+              Requirements &amp; Norms
+            </h3>
+            <span className="rounded-full border border-[var(--gold-border)] bg-[var(--gold-soft)] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--gold-solid)]">
+              {minor.requiredCredits} additional credits
+            </span>
+          </div>
+
+          {minor.requirements && minor.requirements.length > 0 && (
+            <ul className="space-y-2">
+              {minor.requirements.map((req, idx) => (
+                <li key={idx} className="flex items-start gap-2.5">
+                  <CheckCircle2
+                    size={15}
+                    className="shrink-0 mt-0.5 text-[var(--gold-solid)]"
+                  />
+                  <span className="text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {req}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {minor.thematicAreas && minor.thematicAreas.length > 0 && (
+            <div className="pt-1 space-y-2">
+              <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                <Layers size={12} className="text-[var(--gold-solid)]" />
+                Thematic Areas (Choose ≥ 2)
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {minor.thematicAreas.map((area) => (
+                  <span
+                    key={area}
+                    className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1 text-[11px] font-medium text-[var(--text-primary)]"
+                  >
+                    {area}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {(minor.projectRule || minor.nptelRule) && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+              {minor.projectRule && (
+                <div className="rounded-xl border border-violet-500/20 bg-violet-500/8 p-3.5 flex items-start gap-2.5">
+                  <FolderKanban
+                    size={15}
+                    className="shrink-0 mt-0.5 text-violet-400"
+                  />
+                  <div>
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-violet-400">
+                      Project Course Rule
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                      {minor.projectRule}
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {minor.nptelRule && (
+                <div className="rounded-xl border border-sky-500/20 bg-sky-500/8 p-3.5 flex items-start gap-2.5">
+                  <Globe size={15} className="shrink-0 mt-0.5 text-sky-400" />
+                  <div>
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-sky-400">
+                      Swayam-NPTEL / Online Rule
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                      {minor.nptelRule}
+                    </p>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Progress Card */}
       {minor.hasDetailedCourses && (
         <div className="surface-card p-5 flex flex-col gap-3">
@@ -122,6 +230,11 @@ export default function MinorPanel({
               style={{ width: `${progressPercent}%` }}
             />
           </div>
+          <p className="text-[11px] text-[var(--text-muted)] flex items-center gap-1.5">
+            <AlertCircle size={12} className="shrink-0" />
+            Only courses beyond your base degree requirements (or up to 2
+            qualifying open electives for AY 2022–23+) count towards the minor.
+          </p>
         </div>
       )}
 
@@ -129,10 +242,10 @@ export default function MinorPanel({
       {minor.hasDetailedCourses ? (
         <section className="surface-card overflow-hidden">
           <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-5 py-3.5">
-            <h2 className="flex items-center gap-2 text-sm font-bold text-[var(--text-primary)]">
+            <h3 className="flex items-center gap-2 text-sm font-bold text-[var(--text-primary)]">
               <span className="h-2 w-2 rounded-full bg-[var(--gold-solid)]" />
-              Required Course Syllabus
-            </h2>
+              Approved Course Syllabus
+            </h3>
             <span className="rounded-full bg-[var(--bg-elevated)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--text-secondary)]">
               {courses.length} courses listed
             </span>
@@ -144,7 +257,7 @@ export default function MinorPanel({
                 const isCompleted = yourCourses?.includes(c.courseCode);
                 return (
                   <li
-                    key={c.courseCode}
+                    key={`${c.minorCode}-${c.courseCode}`}
                     className={`flex items-center justify-between gap-3 rounded-xl border p-3.5 transition-all ${
                       isCompleted
                         ? "border-emerald-500/25 bg-emerald-500/8"
@@ -154,7 +267,7 @@ export default function MinorPanel({
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="font-mono text-xs font-bold text-[var(--gold-solid)]">
-                          {c.courseCode}
+                          {c.isTBD ? "TBD" : c.courseCode}
                         </span>
                         <span className="font-mono text-xs text-[var(--text-muted)]">
                           · {c.credits} Credits
@@ -162,6 +275,11 @@ export default function MinorPanel({
                         {c.isMandatory && (
                           <span className="rounded border border-[var(--gold-border)] bg-[var(--gold-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--gold-solid)]">
                             Mandatory
+                          </span>
+                        )}
+                        {c.isTBD && (
+                          <span className="rounded border border-amber-500/25 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-amber-500">
+                            To be floated
                           </span>
                         )}
                         {c.note && (
@@ -197,12 +315,13 @@ export default function MinorPanel({
         <div className="surface-card p-10 text-center flex flex-col items-center justify-center gap-3">
           <FaLock size={34} className="text-[var(--text-muted)]" />
           <h3 className="text-base font-bold text-[var(--text-primary)]">
-            Curriculum Under Review
+            Course Basket Not Published Yet
           </h3>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-md">
-            The detailed course plan for <strong>{minor.name}</strong> has not
-            been published yet in the advisory document. A total of{" "}
-            <strong>{minor.requiredCredits} credits</strong> is required.
+            The specific course list for <strong>{minor.name}</strong> has not
+            been published in Advisory 63 (Version 1.11, Sept 2026). A total of{" "}
+            <strong>{minor.requiredCredits} additional credits</strong> is
+            required.
           </p>
         </div>
       )}
