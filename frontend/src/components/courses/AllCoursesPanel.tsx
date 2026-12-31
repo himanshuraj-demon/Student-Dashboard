@@ -9,8 +9,6 @@ interface AllCoursesPanelProps {
   setAllCoursesQuery: React.Dispatch<React.SetStateAction<string>>;
   allCoursesFiltered: [string, Course][];
   allSceinceBasket: [string, Course][];
-  yourCoursesFiltered: Course[];
-  yourCourses: string[] | null;
 }
 
 export default function AllCoursesPanel({
@@ -18,18 +16,16 @@ export default function AllCoursesPanel({
   setAllCoursesQuery,
   allCoursesFiltered,
   allSceinceBasket,
-  yourCoursesFiltered,
-  yourCourses,
 }: AllCoursesPanelProps) {
   return (
     <main className="flex-1 min-w-0 flex flex-col gap-4">
       <div className="surface-card p-5 sm:p-6">
         <h1 className="text-xl font-bold text-[var(--text-primary)]">
-          IIT Gandhinagar Course Progress Tracker
+          IIT Gandhinagar Course Catalogue
         </h1>
         <p className="mt-1 text-xs sm:text-sm text-[var(--text-secondary)]">
-          Browse all institute courses, track completed credits, and search the
-          science &amp; math baskets.
+          Browse all institute courses and search the Science &amp; Math
+          baskets. Track completed courses in Analytics.
         </p>
       </div>
 
@@ -54,46 +50,6 @@ export default function AllCoursesPanel({
           </button>
         )}
       </div>
-
-      {/* Your Courses */}
-      <section className="surface-card overflow-hidden">
-        <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-5 py-3.5">
-          <h2 className="flex items-center gap-2 text-sm font-bold text-[var(--text-primary)]">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            Your Completed Courses
-          </h2>
-          {yourCourses !== null && (
-            <div className="flex items-center gap-1.5">
-              <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-500">
-                {yourCoursesFiltered.length} courses
-              </span>
-              <span className="rounded-full bg-[var(--bg-elevated)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--text-primary)]">
-                {yourCoursesFiltered.reduce((sum, c) => sum + c.credits, 0)} cr
-              </span>
-            </div>
-          )}
-        </div>
-        <div className="p-3">
-          {yourCoursesFiltered.length > 0 ? (
-            <ul className="flex flex-col gap-1.5">
-              {yourCoursesFiltered.map((c) => (
-                <CourseRow
-                  key={c.code}
-                  course={c}
-                  type="basket"
-                  query={allCoursesQuery}
-                />
-              ))}
-            </ul>
-          ) : (
-            <p className="py-8 text-center text-xs text-[var(--text-muted)]">
-              {allCoursesQuery
-                ? "No completed courses match your search"
-                : "No courses added yet. Import grades in Analytics to sync."}
-            </p>
-          )}
-        </div>
-      </section>
 
       {/* Science & Math Basket */}
       <section className="surface-card overflow-hidden">

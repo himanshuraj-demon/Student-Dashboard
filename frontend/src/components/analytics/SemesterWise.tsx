@@ -12,6 +12,7 @@ import {
 } from "../../constants/minors";
 
 import RemainingCourses from "./RemainingCourses";
+import CompletedCourses from "./CompletedCourses";
 import SemesterPanel, { type SemesterData } from "./SemesterPanel";
 import { Search } from "lucide-react";
 
@@ -24,7 +25,10 @@ function semNameToNum(name: string): number {
 
 export default function SemesterWise() {
   const { user, yourCourses, setYourCourses } = useAuth();
-  const semesterItems: string[] = Semsterdetails;
+  const semesterItems: string[] = useMemo(() => {
+    const rest = Semsterdetails.slice(1);
+    return [Semsterdetails[0], "Completed Courses", ...rest];
+  }, []);
   const selectedBranch = user?.details?.branch || "Artificial Intelligence";
 
   const [selected, setSelected] = useState<string>(semesterItems[0]);
@@ -104,7 +108,9 @@ export default function SemesterWise() {
 
   const isRemaining =
     selected === "Remaining Courses" || selected === semesterItems[0];
-  const activeSemNum = isRemaining ? null : semNameToNum(selected);
+  const isCompleted = selected === "Completed Courses";
+  const activeSemNum =
+    isRemaining || isCompleted ? null : semNameToNum(selected);
 
   return (
     <div className="flex flex-col md:flex-row gap-5 p-4 sm:p-6 min-h-[calc(100dvh-4rem)] bg-[var(--bg-canvas)]">
@@ -160,6 +166,8 @@ export default function SemesterWise() {
           remainingMinorCourses={remainingMinorCourses}
           minorName={activeMinorName}
         />
+      ) : isCompleted ? (
+        <CompletedCourses courseCodes={yourCourses ?? []} />
       ) : (
         activeSemNum !== null && (
           <SemesterPanel

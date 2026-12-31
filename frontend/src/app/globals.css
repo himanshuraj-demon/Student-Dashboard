@@ -59,17 +59,17 @@
 .dark {
   color-scheme: dark;
 
-  /* Pure Dark Theme */
-  --bg-canvas: #08080a;
-  --bg-surface: #0f0f12;
-  --bg-elevated: #17171c;
-  --bg-sidebar: #0b0b0e;
-  --bg-muted: #141418;
+  /* Refined Neutral Charcoal Dark Theme */
+  --bg-canvas: #0c0c0e;
+  --bg-surface: #151518;
+  --bg-elevated: #1c1c20;
+  --bg-sidebar: #101012;
+  --bg-muted: #18181b;
 
-  --border-subtle: #222228;
-  --border-strong: #32323c;
+  --border-subtle: #252529;
+  --border-strong: #36363d;
 
-  --text-primary: #fcfcfc;
+  --text-primary: #f4f4f5;
   --text-secondary: #a1a1aa;
   --text-muted: #71717a;
 
@@ -77,30 +77,30 @@
   --gold-start: #c89b3c;
   --gold-end: #eccb71;
   --gold-solid: #dfb654;
-  --gold-contrast: #09090b;
+  --gold-contrast: #0c0c0e;
   --gold-soft: rgba(223, 182, 84, 0.11);
   --gold-border: rgba(223, 182, 84, 0.28);
   --gold-glow: rgba(212, 168, 67, 0.14);
 
-  /* Layered Card Shadow (CodeHelp-inspired) */
+  /* Soft Layered Card Shadow */
   --shadow-card: inset 0 1px 0 0 rgba(255, 255, 255, 0.045), 0 0 0 1px rgba(255, 255, 255, 0.06), 0 4px 16px rgba(0, 0, 0, 0.45);
-  --shadow-floating: 0 16px 40px -10px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-floating: 0 16px 40px -10px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.08);
 
   /* Compatibility aliases */
-  --bg-primary: #08080a;
-  --bg-secondary: #0f0f12;
-  --card-bg: #0f0f12;
-  --border: #222228;
-  --border-primary: #222228;
+  --bg-primary: #0c0c0e;
+  --bg-secondary: #151518;
+  --card-bg: #151518;
+  --border: #252529;
+  --border-primary: #252529;
   --accent: #dfb654;
   --accent-hover: #eccb71;
-  --glass-bg: rgba(15, 15, 18, 0.85);
+  --glass-bg: rgba(21, 21, 24, 0.85);
   --shadow-color: rgba(0, 0, 0, 0.55);
-  --nav-from: #0b0b0e;
-  --nav-via: #0f0f12;
-  --nav-to: #141418;
-  --dash-ring-track: #1f1f25;
-  --dash-progress-gradient: conic-gradient(from 0deg, #dfb654 var(--progress), #1f1f25 0deg);
+  --nav-from: #101012;
+  --nav-via: #151518;
+  --nav-to: #1c1c20;
+  --dash-ring-track: #252529;
+  --dash-progress-gradient: conic-gradient(from 0deg, #dfb654 var(--progress), #252529 0deg);
 }
 
 html {

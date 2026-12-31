@@ -1031,8 +1031,75 @@ const courseMasterList={
   MA632: { title: "Applied Statistics", credits: 4 },
   MS410: { title: "Medical Products Industry: Quality and Regulations", credits: 4 },
 
+  // --- Added legacy core, preparatory & minor courses ---
+  CE303: { title: "Geospatial Engineering", credits: 3 },
+  CE305: { title: "Steel Design", credits: 2 },
+  CE308: { title: "Water Resource Engineering", credits: 4 },
+  CE309: { title: "Field Survey Project", credits: 2 },
+  CH001: { title: "Preparatory Chemistry", credits: 4 },
+  CL221: { title: "Chemical Engineering Thermodynamics", credits: 4 },
+  CL251: { title: "Fluid Mechanics Lab", credits: 2 },
+  CL321: { title: "Separation Processes", credits: 4 },
+  CL322: { title: "Chemical Reaction Engineering", credits: 4 },
+  CL351: { title: "Heat Transfer and Thermodynamics Lab", credits: 2 },
+  CL352: { title: "Mass Transfer and Reaction Engineering Lab", credits: 2 },
+  CL422: { title: "Process Control", credits: 4 },
+  CL424: { title: "Process Analysis and Simulation", credits: 3 },
+  CL425: { title: "Process Synthesis and Design", credits: 4 },
+  CL451: { title: "Process Dynamics and Control Lab", credits: 2 },
+  DES601: { title: "Design Course", credits: 4 },
+  EE311: { title: "Electromagnetic Waves", credits: 4 },
+  EE321: { title: "Analog Circuits", credits: 5 },
+  EE331: { title: "Electrical Machines", credits: 4 },
+  EE332: { title: "Power Systems", credits: 4 },
+  EE411: { title: "Digital Signal Processing", credits: 4 },
+  EE431: { title: "Electrical Systems Lab", credits: 2 },
+  ES001: { title: "Preparatory Engineering", credits: 4 },
+  ES102: { title: "Introduction to Computing", credits: 3 },
+  ES203: { title: "Digital Systems", credits: 4 },
+  ES216: { title: "Signals, Systems and Networks", credits: 4 },
+  ES331: { title: "Probability and Random Processes", credits: 4 },
+  ES332: { title: "Control Theory / Control Systems", credits: 4 },
+  HS001: { title: "Preparatory English", credits: 4 },
+  MA001: { title: "Preparatory Mathematics", credits: 4 },
+  ME321: { title: "Mechanics of Deformable Bodies", credits: 4 },
+  ME322: { title: "Synthesis and Analysis of Mechanisms", credits: 4 },
+  ME331: { title: "Manufacturing Processes & Systems", credits: 4 },
+  ME332: { title: "Industrial Engineering & Operations Research", credits: 4 },
+  ME351: { title: "Mechanical Engineering Lab - I", credits: 2 },
+  ME352: { title: "Mechanical Engineering Lab - II", credits: 2 },
+  ME361: { title: "Integrated Design and Manufacturing - I", credits: 2 },
+  ME461: { title: "Integrated Design and Manufacturing - II", credits: 2 },
+  MSE201: { title: "Microstructural Engineering", credits: 5 },
+  MSE209: { title: "Material Thermodynamics and Kinetics", credits: 4 },
+  MSE303: { title: "Mechanical Behaviour of Materials", credits: 5 },
+  MSE305: { title: "Advanced Materials", credits: 4 },
+  MSE310: { title: "Physics of Materials", credits: 4 },
+  MSE352: { title: "Material Characterization Techniques", credits: 4 },
+  PH001: { title: "Preparatory Physics", credits: 4 },
+
 };
 
+function normalizeCourseCode(raw) {
+  if (typeof raw !== "string") return "";
+  return raw
+    .toUpperCase()
+    .replace(/\([^)]*\)/g, "")
+    .replace(/[^A-Z0-9-]/g, "");
+}
+
+const _normalizedMaster = {};
+for (const [k, v] of Object.entries(courseMasterList)) {
+  _normalizedMaster[normalizeCourseCode(k)] = v;
+}
+
+function lookupCourse(code) {
+  const norm = normalizeCourseCode(code);
+  return _normalizedMaster[norm] || null;
+}
+
 export {
-  courseMasterList
+  courseMasterList,
+  normalizeCourseCode,
+  lookupCourse,
 }

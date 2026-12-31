@@ -218,19 +218,10 @@ export default function BranchCourses() {
             <div className="h-px bg-[var(--border-subtle)]" />
             <div className="text-center">
               <div className="font-mono text-2xl font-bold text-[var(--gold-solid)]">
-                {yourCourses?.length ?? 0}
+                {allSceinceandMathBasket.length}
               </div>
               <div className="text-xs text-[var(--text-muted)]">
-                Your Completed
-              </div>
-            </div>
-            <div className="h-px bg-[var(--border-subtle)]" />
-            <div className="text-center">
-              <div className="font-mono text-2xl font-bold text-emerald-500">
-                {yourCoursesFiltered.reduce((sum, c) => sum + c.credits, 0)} cr
-              </div>
-              <div className="text-xs text-[var(--text-muted)]">
-                Credits Completed
+                Science &amp; Math Basket
               </div>
             </div>
           </div>
@@ -254,8 +245,6 @@ export default function BranchCourses() {
           setAllCoursesQuery={setAllCoursesQuery}
           allSceinceBasket={allSceinceandMathBasket}
           allCoursesFiltered={allCoursesFiltered}
-          yourCoursesFiltered={yourCoursesFiltered}
-          yourCourses={yourCourses}
         />
       )}
     </div>

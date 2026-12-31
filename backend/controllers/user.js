@@ -2,7 +2,7 @@ import User from "../models/user.js"
 import Details from "../models/userdetails.js";
 import Cources from "../models/userCources.js";
 import SemesterDetail from "../models/semsterdetails.js";
-import { courseMasterList } from "../constants/data.js";
+import { courseMasterList, normalizeCourseCode, lookupCourse } from "../constants/data.js";
 import { createToken } from "../services/auth.js";
 import { oauth2client } from "../config/googleConfig.js"
 import axios from "axios";
@@ -233,6 +233,10 @@ async function handleUpdateCources(req, res) {
             });
         }
 
+        const normalizedCodes = Array.from(
+            new Set(codes.map(normalizeCourseCode).filter(Boolean))
+        );
+
         const userCourses = await Cources.findOneAndUpdate(
             {
                 user: req.user._id,
@@ -240,18 +244,28 @@ async function handleUpdateCources(req, res) {
             {
                 $addToSet: {
                     courses: {
-                        $each: codes,
+                        $each: normalizedCodes,
                     },
                 },
             },
             {
                 upsert: true,
-                new: true,
+                returnDocument: "after",
             }
         );
 
-        const totalCredits = userCourses.courses.reduce((sum, code) => {
-            return sum + (courseMasterList[code]?.credits || 0);
+        // Normalize any legacy un-normalized entries stored previously
+        const cleanAll = Array.from(
+            new Set((userCourses.courses || []).map(normalizeCourseCode).filter(Boolean))
+        );
+        if (cleanAll.length !== (userCourses.courses || []).length ||
+            cleanAll.some((c, i) => c !== userCourses.courses[i])) {
+            userCourses.courses = cleanAll;
+            await userCourses.save();
+        }
+
+        const totalCredits = cleanAll.reduce((sum, code) => {
+            return sum + (lookupCourse(code)?.credits || 0);
         }, 0);
 
         await Details.findOneAndUpdate(
@@ -263,13 +277,13 @@ async function handleUpdateCources(req, res) {
             },
             {
                 upsert: true,
-                new: true,
+                returnDocument: "after",
             }
         );
 
         return res.status(200).json({
             success: true,
-            courses: userCourses.courses,
+            courses: cleanAll,
             totalCredits,
         });
     } catch (err) {
@@ -286,34 +300,73 @@ async function handleSaveSemester(req, res) {
         const userId = req.user._id;
 
         const { semester, courses } = req.body;
+        const semNum = Number(semester);
 
-        if (!semester || !Array.isArray(courses)) {
+        if (!Number.isInteger(semNum) || semNum < 1 || semNum > 12 || !Array.isArray(courses)) {
             return res.status(400).json({
                 ok: false,
                 message: "Invalid payload",
             });
         }
 
-        const data =
-            await SemesterDetail.findOneAndUpdate(
-                {
-                    userId,
-                    semester,
-                },
-                {
-                    userId,
-                    semester,
-                    courses,
-                },
-                {
-                    upsert: true,
-                    returnDocument: 'after',
-                }
-            );
+        // Normalize course codes & grades and deduplicate within semester
+        const seen = new Map();
+        for (const item of courses) {
+            const rawCode = item?.code ?? item?.courseCode ?? "";
+            const code = normalizeCourseCode(rawCode);
+            const grade = String(item?.grade ?? "").trim().toUpperCase();
+            if (!code || !grade) continue;
+            seen.set(code, { code, grade });
+        }
+        const cleanedCourses = Array.from(seen.values());
+
+        const data = await SemesterDetail.findOneAndUpdate(
+            {
+                userId,
+                semester: semNum,
+            },
+            {
+                userId,
+                semester: semNum,
+                courses: cleanedCourses,
+            },
+            {
+                upsert: true,
+                returnDocument: "after",
+            }
+        );
+
+        // Keep userCourses & Details.creditsCompleted in sync across ALL saved semesters
+        const allSemesters = await SemesterDetail.find({ userId });
+        const allCodes = Array.from(
+            new Set(
+                allSemesters.flatMap((s) =>
+                    (s.courses || []).map((c) => normalizeCourseCode(c.code)).filter(Boolean)
+                )
+            )
+        );
+
+        await Cources.findOneAndUpdate(
+            { user: userId },
+            { courses: allCodes },
+            { upsert: true, returnDocument: "after" }
+        );
+
+        const totalCredits = allCodes.reduce((sum, code) => {
+            return sum + (lookupCourse(code)?.credits || 0);
+        }, 0);
+
+        await Details.findOneAndUpdate(
+            { user: userId },
+            { creditsCompleted: totalCredits },
+            { upsert: true, returnDocument: "after" }
+        );
 
         return res.status(200).json({
             ok: true,
             semester: data,
+            courses: allCodes,
+            totalCredits,
         });
     } catch (err) {
         console.error(err);

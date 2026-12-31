@@ -2,6 +2,7 @@
 
 import { useState, useEffect, type JSX } from "react";
 import { courseMasterList } from "../../constants/courses";
+import { normalizeCode } from "../../constants/gradRules";
 import api from "../../services/api";
 import { useAuth } from "../../hooks/useAuth";
 import { ClipboardList } from "lucide-react";
@@ -26,6 +27,13 @@ export interface SemesterData {
 }
 
 const VALID_GRADES = new Set([
+  "AA",
+  "AB",
+  "BB",
+  "BC",
+  "CC",
+  "CD",
+  "DD",
   "A+",
   "A",
   "A-",
@@ -39,13 +47,26 @@ const VALID_GRADES = new Set([
   "D",
   "D-",
   "F",
-  "AB",
   "FF",
-  "W",
+  "P",
   "PP",
   "NP",
+  "S",
+  "U",
+  "W",
   "I",
+  "AU",
 ]);
+
+function lookupMaster(code: string) {
+  if (courseMasterList[code]) return courseMasterList[code];
+  const norm = normalizeCode(code);
+  if (courseMasterList[norm]) return courseMasterList[norm];
+  const foundKey = Object.keys(courseMasterList).find(
+    (k) => normalizeCode(k) === norm,
+  );
+  return foundKey ? courseMasterList[foundKey] : undefined;
+}
 
 export function parsePortalPaste(raw: string): CourseRecord[] {
   const lines = raw
@@ -53,19 +74,22 @@ export function parsePortalPaste(raw: string): CourseRecord[] {
     .map((l) => l.trim())
     .filter(Boolean);
   const results: CourseRecord[] = [];
+  const seen = new Set<string>();
 
   for (const line of lines) {
     const tokens = line.split(/\s+/);
-    if (tokens.length < 4) continue;
+    if (tokens.length < 3) continue;
 
-    const grade = tokens[tokens.length - 1];
+    const grade = tokens[tokens.length - 1].toUpperCase();
     if (!VALID_GRADES.has(grade)) continue;
 
-    const codeMatch = line.match(/\b([A-Z]{2,3})\s*(\d{3})\b/);
+    // Preserves special topic suffixes like CE 691-VI, HS 491-XI, etc.
+    const codeMatch = line.match(/\b([A-Z]{2,3})\s*(\d{3}(?:-[IVX]+)?)\b/i);
     if (!codeMatch) continue;
 
-    const code = codeMatch[1] + codeMatch[2];
-    if (!results.find((r) => r.code === code)) {
+    const code = normalizeCode(codeMatch[1] + codeMatch[2]);
+    if (!seen.has(code)) {
+      seen.add(code);
       results.push({ code, grade });
     }
   }
@@ -123,18 +147,18 @@ function CourseTableRow({
   editing: boolean;
   onGradeChange: (code: string, grade: string) => void;
 }): JSX.Element {
-  const master = courseMasterList[record.code];
+  const master = lookupMaster(record.code);
   return (
     <li className="flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 px-3.5 py-2.5 transition-colors hover:border-[var(--gold-border)]">
       <span className="inline-block w-2 h-2 rounded-full shrink-0 bg-emerald-500" />
-      <span className="text-xs font-mono font-semibold text-[var(--gold-solid)] shrink-0 w-16">
+      <span className="text-xs font-mono font-semibold text-[var(--gold-solid)] shrink-0 w-20">
         {record.code}
       </span>
       <span className="flex-1 text-sm font-medium text-[var(--text-primary)] truncate min-w-0">
         {master?.title ?? record.code}
       </span>
       <span className="font-mono text-xs font-semibold text-[var(--text-muted)] shrink-0 w-10 text-center">
-        {master?.credits ?? "—"} cr
+        {master?.credits !== undefined ? `${master.credits} cr` : "—"}
       </span>
       {editing ? (
         <input
@@ -232,7 +256,7 @@ export default function SemesterPanel({
   const displayCourses = parsedCourses;
 
   const totalCredits = displayCourses.reduce(
-    (sum, r) => sum + (courseMasterList[r.code]?.credits ?? 0),
+    (sum, r) => sum + (lookupMaster(r.code)?.credits ?? 0),
     0,
   );
 
@@ -259,29 +283,27 @@ export default function SemesterPanel({
     setSaveError("");
     setIsSaving(true);
 
+    const normalizedCourses = parsedCourses.map((c) => ({
+      code: normalizeCode(c.code),
+      grade: c.grade.trim().toUpperCase(),
+    }));
+
     const semPayload: SemesterPayload = {
       semester: semesterNum,
-      courses: parsedCourses,
+      courses: normalizedCourses,
     };
 
-    const existingSet = new Set(existingCodes);
-    const newOnlyCodes = parsedCourses
-      .map((c) => c.code)
-      .filter((code) => !existingSet.has(code));
-
     try {
-      await api.post("/user/semester-details", semPayload);
-      if (newOnlyCodes.length > 0) {
-        await api.post("/user/your-courses", {
-          codes: newOnlyCodes,
-        } satisfies CourseCodesPayload);
-        const coursesRes = await api.get("/user/your-courses");
-        onCoursesAdded(newOnlyCodes);
-        setYourCourses(coursesRes.data.codes ?? []);
-      }
+      const saveRes = await api.post("/user/semester-details", semPayload);
+      const updatedAllCodes: string[] =
+        saveRes.data?.courses ?? existingCodes;
 
-      const saved: SemesterData = { courses: parsedCourses, saved: true };
-      setSavedCourses(parsedCourses);
+      onCoursesAdded(normalizedCourses.map((c) => c.code));
+      setYourCourses(updatedAllCodes);
+
+      const saved: SemesterData = { courses: normalizedCourses, saved: true };
+      setSavedCourses(normalizedCourses);
+      setParsedCourses(normalizedCourses);
       onSaved(semesterNum, saved);
       setEditing(false);
     } catch (err: unknown) {
